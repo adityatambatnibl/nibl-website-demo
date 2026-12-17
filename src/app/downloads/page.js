@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import CtaBand from '@/components/CtaBand';
 import { certifications, company, CATALOGUE_PDF } from '@/data/company';
+import { publicFileExists } from '@/lib/fileExists';
 
 export const metadata = {
   title: 'Catalogue & Downloads',
@@ -92,9 +93,9 @@ export default function DownloadsPage() {
                   <h3 className="dl-title">{d.title}</h3>
                   <p className="dl-desc">{d.description}</p>
                 </div>
-                <a href={d.href} target="_blank" rel="noopener" className="btn dl-btn">
-                  Download ↗
-                </a>
+                {publicFileExists(d.href)
+                  ? <a href={d.href} target="_blank" rel="noopener" className="btn dl-btn">Download ↗</a>
+                  : <Link href={`/contact/?type=${encodeURIComponent(d.title)}`} className="btn ghost dl-btn">Request a copy</Link>}
               </div>
             ))}
           </div>

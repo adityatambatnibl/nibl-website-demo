@@ -12,6 +12,7 @@ export default function ProductsPage() {
   return (
     <section className="page-top">
       <div className="wrap">
+        <p className="eyebrow">Product range</p>
         <h1 className="t">Bearing Products</h1>
         <p className="lead" style={{ maxWidth: 780, marginBottom: 32 }}>
           Complete range of standard and specialized rolling bearings manufactured by NRB Industrial Bearings. Filter by category, bore, or outer diameter to find exact specifications.

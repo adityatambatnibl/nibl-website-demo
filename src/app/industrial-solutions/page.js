@@ -11,6 +11,7 @@ export default function IndustrialSolutionsPage() {
   return (
     <>
       <section className="page-top"><div className="wrap">
+        <p className="eyebrow">Industries</p>
         <h1 className="t">Industrial Solutions</h1>
         <p className="lead agency-lead">NIBL bearings support heavy-duty mining and steel applications as well as light-duty food and beverage equipment, helping manufacturers increase uptime and lower maintenance costs. Select your application to see the bearings we recommend for it.</p>
         <div className="solutions-grid">

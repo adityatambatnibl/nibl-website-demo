@@ -3,7 +3,6 @@ import { Suspense } from 'react';
 import QuickFind from '@/components/QuickFind';
 import CtaBand from '@/components/CtaBand';
 import HomeProdCard from '@/components/HomeProdCard';
-import HeroScene from '@/components/HeroScene';
 import StatsCounter from '@/components/StatsCounter';
 import { products } from '@/data/products';
 import { solutions, solutionImage } from '@/data/solutions';
@@ -41,7 +40,7 @@ const featuredSolutions = [
 ];
 
 const stats = [
-  { value: 'Since 1965', label: 'Group bearing heritage' },
+  { value: '60+',        label: 'Years of bearing heritage' },
   { value: '18+',        label: 'Product families' },
   { value: '3',          label: 'Manufacturing plants' },
   { value: '14+',        label: 'Industries served' },
@@ -103,48 +102,42 @@ export default function Home() {
   return (
     <>
       {/* ── HERO ─────────────────────────────────────────────── */}
-      <section className="home-hero" aria-labelledby="hero-heading">
-        {/* Geometric background pattern */}
-        <div className="hero-bg-pattern" aria-hidden="true">
-          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="hex-grid" width="60" height="52" patternUnits="userSpaceOnUse">
-                <polygon points="30,2 58,17 58,46 30,52 2,46 2,17" fill="none" stroke="rgba(255,255,255,0.045)" strokeWidth="1"/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#hex-grid)"/>
-          </svg>
-        </div>
-
-        <div className="wrap home-hero-inner">
-          {/* Left — text */}
-          <div className="home-hero-text">
-            <p className="hero-eyebrow">Ball &amp; Roller Bearings · Manufactured in India</p>
-            <h1 id="hero-heading" className="home-hero-h1">
-              Built for uptime in<br />
-              <em>demanding applications</em>
+      <section className="hx" aria-labelledby="hero-heading">
+        <div className="wrap hx-inner">
+          <div className="hx-text">
+            <p className="hx-badge"><span className="hx-dot" aria-hidden="true" />Bearing heritage since 1965 · Made in India</p>
+            <h1 id="hero-heading" className="hx-h1">
+              Precision bearings,<br />
+              <span>built for uptime.</span>
             </h1>
-            <p className="home-hero-sub">
-              NRB Industrial Bearings supplies precision-engineered ball, roller, needle,
-              thrust and cam follower bearings to OEMs and distributors in India and worldwide.
+            <p className="hx-sub">
+              Ball, roller, needle, thrust and cam follower bearings from 5 to 460&nbsp;mm bore,
+              engineered for OEMs and distributors in India and worldwide.
             </p>
-            <div className="home-hero-ctas">
-              <Link href="/products/" className="btn btn-hero-primary">Browse Products</Link>
-              <Link href="/contact/" className="btn btn-hero-ghost">Get a Quote</Link>
+            <div className="hx-ctas">
+              <Link href="/products/" className="btn hx-btn">Browse products <span aria-hidden="true">→</span></Link>
+              <Link href="/contact/" className="btn hx-btn hx-btn--ghost">Request a quote</Link>
             </div>
-            <div className="home-hero-qf">
-              <p className="home-qf-label">Find by bore or OD</p>
-              <Suspense fallback={null}>
-                <QuickFind />
-              </Suspense>
-            </div>
+            <ul className="hx-certs" aria-label="Certifications">
+              {certifications.map((c) => <li key={c.code}>{c.code.replace(/:\d{4}$/, '')}</li>)}
+            </ul>
           </div>
 
-          {/* Right — interactive 3D bearing */}
-          <div className="home-hero-3d" aria-hidden="true">
-            <div className="hero-3d-ring hero-3d-ring--outer" />
-            <div className="hero-3d-ring hero-3d-ring--inner" />
-            <HeroScene />
+          <div className="hx-visual">
+            <div className="hx-photo">
+              <img
+                src="/images/reference/precision-bearings.jpg"
+                alt="NIBL deep groove ball, spherical roller and taper roller bearings"
+                width="1445" height="964"
+                fetchPriority="high"
+              />
+            </div>
+            <div className="hx-chip hx-chip--a">
+              <strong>18+</strong><span>product<br />families</span>
+            </div>
+            <div className="hx-chip hx-chip--b">
+              <strong>IATF 16949</strong><span>automotive-grade quality</span>
+            </div>
           </div>
         </div>
       </section>
@@ -292,21 +285,13 @@ export default function Home() {
               </div>
             </div>
             <div className="home-news-card home-news-card--cta">
-              <div className="home-news-card-bg">
-                <img src="/images/brochure/product-portfolio-cover.jpg" alt="NIBL Product Portfolio 2026" loading="lazy" />
-              </div>
+              <img src="/images/brochure/product-portfolio-cover.jpg" alt="NIBL Product Profile 2026 brochure cover" loading="lazy" className="home-news-cover" />
               <div className="home-news-body">
                 <span className="home-news-tag">Portfolio</span>
                 <h3 className="home-news-title">NIBL Product Profile 2026</h3>
-                <p className="home-news-text">Download the complete NIBL product portfolio brochure for a comprehensive overview of our bearing range, applications and certifications.</p>
-                <a
-                  href="/certificates/NIBL-Product-Profile-2026.pdf"
-                  target="_blank"
-                  rel="noopener"
-                  className="btn"
-                  style={{ marginTop: 16, display: 'inline-flex' }}
-                >
-                  Download Portfolio ↗
+                <p className="home-news-text">The complete overview of our bearing range, applications and certifications in one brochure.</p>
+                <a href="/certificates/NIBL-Product-Profile-2026.pdf" target="_blank" rel="noopener" className="btn home-news-btn">
+                  Download PDF <span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>

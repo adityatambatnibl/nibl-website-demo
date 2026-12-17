@@ -15,7 +15,7 @@ export default function ContactPage() {
       <div className="eyebrow">Contact &amp; quotes</div>
       <h1 className="t" style={{ fontSize: 'clamp(28px,3.4vw,40px)' }}>Request a quote</h1>
       <Verify as="p" className="lead" style={{ marginBottom: 36 }}>Tell us the part number or application. A sales engineer will reply within one working day.</Verify>
-      <div className="split" style={{ alignItems: 'start', gridTemplateColumns: '1.5fr 1fr' }}>
+      <div className="split contact-split">
         <div><Suspense fallback={null}><RfqForm /></Suspense></div>
         <div className="side">
           <div><h4>Sales &amp; marketing</h4><p><a href={`mailto:${company.email}`}>{company.email}</a></p><Verify as="p">{company.phone}</Verify></div>

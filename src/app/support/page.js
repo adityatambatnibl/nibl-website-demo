@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import CtaBand from '@/components/CtaBand';
+import { publicFileExists } from '@/lib/fileExists';
 
 export const metadata = {
   title: 'Engineering Support: Bearing Selection, Failure Analysis & Custom Design',
@@ -12,26 +14,26 @@ export default function SupportPage() {
         <div className="rd-grid">
           <div className="rd-text">
             <div className="eyebrow">Research and development</div>
-            <h1>NIBL&apos;S R&amp;D CENTER: DRIVING INNOVATION IN BEARING TECHNOLOGY</h1>
+            <h1>NIBL&apos;s R&amp;D centre: driving innovation in bearing technology</h1>
             <p>Our state-of-the-art in-house R&amp;D center is a hub of innovation in bearing technology, committed to enhancing the performance, reliability, and efficiency of our products. Our expert engineers and researchers utilise advanced tools and methodologies to explore new frontiers in the field.</p>
             <p>From precision engineering to the adoption of new technologies, our R&amp;D initiatives are geared towards delivering solutions that meet the evolving needs of industries worldwide. Our commitment to excellence and continuous improvement ensures that we remain a global leader in bearing manufacturing.</p>
 
             <div className="rd-disciplines">
               <div className="rd-disciplines-row">
-                <div className="rd-number">1.</div>
-                <div><h4>PRODUCT ENGINEERING:</h4><p>Design, develop, and optimise products for peak performance across various applications, incorporating value engineering to maintain competitiveness.</p></div>
+                <div className="rd-number">01</div>
+                <div><h4>Product engineering</h4><p>Design, develop, and optimise products for peak performance across various applications, incorporating value engineering to maintain competitiveness.</p></div>
               </div>
               <div className="rd-disciplines-row">
-                <div className="rd-number">2.</div>
-                <div><h4>PRODUCTION ENGINEERING:</h4><p>Design and develop tooling and fixtures, as well as refine and improve manufacturing processes to enhance efficiency.</p></div>
+                <div className="rd-number">02</div>
+                <div><h4>Production engineering</h4><p>Design and develop tooling and fixtures, as well as refine and improve manufacturing processes to enhance efficiency.</p></div>
               </div>
               <div className="rd-disciplines-row">
-                <div className="rd-number">3.</div>
-                <div><h4>RELIABILITY AND TESTING ENGINEERING:</h4><p>Conduct product verification and validation, along with reliability and durability analysis to ensure the highest standards of quality.</p></div>
+                <div className="rd-number">03</div>
+                <div><h4>Reliability &amp; testing engineering</h4><p>Conduct product verification and validation, along with reliability and durability analysis to ensure the highest standards of quality.</p></div>
               </div>
               <div className="rd-disciplines-row">
-                <div className="rd-number">4.</div>
-                <div><h4>TRIBOLOGY:</h4><p>Engage in mechanical testing, lubricant studies, and product sealing investigations to advance our understanding of friction, wear, and lubrication.</p></div>
+                <div className="rd-number">04</div>
+                <div><h4>Tribology</h4><p>Engage in mechanical testing, lubricant studies, and product sealing investigations to advance our understanding of friction, wear, and lubrication.</p></div>
               </div>
             </div>
           </div>
@@ -47,33 +49,29 @@ export default function SupportPage() {
 
       <section className="rd-certificates">
         <div className="wrap">
-          <h2>OUR CERTIFICATES</h2>
+          <p className="eyebrow">Recognition</p>
+          <h2>Patents &amp; R&amp;D recognition</h2>
           <div className="certificates-grid">
             <div className="certificate-card">
-              <a href="/certificates/DSIR-RENEWAL-Certificate-2023-2026-1.pdf" target="_blank" rel="noopener"><img src="/images/reference/certificate-1.png" alt="Recognition of In-House R&D Unit" /></a>
+              <img src="/images/reference/certificate-1.png" alt="Recognition of In-House R&D Unit" />
               <h4>Recognition of In-House R&amp;D Unit – DSIR</h4>
-              <a className="download-btn" href="/certificates/DSIR-RENEWAL-Certificate-2023-2026-1.pdf" target="_blank" rel="noopener">DOWNLOAD NOW</a>
+              {publicFileExists("/certificates/DSIR-RENEWAL-Certificate-2023-2026-1.pdf") ? <a className="download-btn" href="/certificates/DSIR-RENEWAL-Certificate-2023-2026-1.pdf" target="_blank" rel="noopener">Download PDF ↗</a> : <Link className="download-btn download-btn--ghost" href="/contact/">Request a copy</Link>}
             </div>
             <div className="certificate-card">
-              <a href="/certificates/Patent-2019-An-Integrated-Needle-Bearing-Assembly.pdf" target="_blank" rel="noopener"><img src="/images/reference/patent-1.png" alt="Patent for an Integrated Needle Bearing Assembly" /></a>
+              <img src="/images/reference/patent-1.png" alt="Patent for an Integrated Needle Bearing Assembly" />
               <h4>Patent 1 – An Integrated Needle Bearing Assembly</h4>
-              <a className="download-btn" href="/certificates/Patent-2019-An-Integrated-Needle-Bearing-Assembly.pdf" target="_blank" rel="noopener">DOWNLOAD NOW</a>
+              {publicFileExists("/certificates/Patent-2019-An-Integrated-Needle-Bearing-Assembly.pdf") ? <a className="download-btn" href="/certificates/Patent-2019-An-Integrated-Needle-Bearing-Assembly.pdf" target="_blank" rel="noopener">Download PDF ↗</a> : <Link className="download-btn download-btn--ghost" href="/contact/">Request a copy</Link>}
             </div>
             <div className="certificate-card">
-              <a href="/certificates/Patent-2020-An-Idler-Roller-for-a-Jute-Slip-Draft-Spinning-Frame.pdf" target="_blank" rel="noopener"><img src="/images/reference/patent-2.png" alt="Patent for an Idler Roller for a Jute Slip Draft Spinning Frame" /></a>
+              <img src="/images/reference/patent-2.png" alt="Patent for an Idler Roller for a Jute Slip Draft Spinning Frame" />
               <h4>Patent 2 – An Idler Roller for a Jute Slip Draft Spinning Frame</h4>
-              <a className="download-btn" href="/certificates/Patent-2020-An-Idler-Roller-for-a-Jute-Slip-Draft-Spinning-Frame.pdf" target="_blank" rel="noopener">DOWNLOAD NOW</a>
+              {publicFileExists("/certificates/Patent-2020-An-Idler-Roller-for-a-Jute-Slip-Draft-Spinning-Frame.pdf") ? <a className="download-btn" href="/certificates/Patent-2020-An-Idler-Roller-for-a-Jute-Slip-Draft-Spinning-Frame.pdf" target="_blank" rel="noopener">Download PDF ↗</a> : <Link className="download-btn download-btn--ghost" href="/contact/">Request a copy</Link>}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="distributor-cta">
-        <div className="wrap cta-content">
-          <h2>Find our distributor</h2>
-          <Link className="cta-button" href="/distributor/">Click Here</Link>
-        </div>
-      </section>
+      <CtaBand title="Need help selecting or testing a bearing?" text="Share your application, load and speed. Our application engineers will recommend the right bearing." />
     </>
   );
 }

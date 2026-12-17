@@ -13,6 +13,7 @@ const events = [
 export default function MediaPage() {
   return (
     <section className="page-top media-page"><div className="wrap">
+      <p className="eyebrow">News &amp; media</p>
       <h1 className="t">Media &amp; Events</h1>
       <p className="lead">Exhibitions, industry engagements and milestones featuring NIBL.</p>
       <div className="media-list">

@@ -7,9 +7,11 @@ function useCountUp(target, duration = 1400, start = false) {
   useEffect(() => {
     if (!start) return;
     // If not numeric, just show the value
-    const num = parseFloat(String(target).replace(/[^0-9.]/g, ''));
-    const suffix = String(target).replace(/[0-9.]/g, '');
-    if (!Number.isFinite(num)) { setVal(target); return; }
+    // Only count up plain numbers like "18+" or "3"; years and text stay as written
+    const m = String(target).match(/^(\d+)(\+?)$/);
+    if (!m || Number(m[1]) >= 1000) { setVal(target); return; }
+    const num = Number(m[1]);
+    const suffix = m[2];
     const startTime = performance.now();
     const tick = (now) => {
       const p = Math.min((now - startTime) / duration, 1);
@@ -49,11 +51,6 @@ export default function StatsCounter({ stats, certifications }) {
       {stats.map((s, i) => (
         <StatItem key={s.label} value={s.value} label={s.label} delay={i * 120} />
       ))}
-      <div className="home-stat home-stat--certs">
-        {certifications.map((c) => (
-          <span className="home-cert-pill" key={c.code}>{c.code}</span>
-        ))}
-      </div>
     </div>
   );
 }
