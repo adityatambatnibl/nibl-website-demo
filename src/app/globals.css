@@ -1622,3 +1622,5 @@ img,video,canvas,svg{max-width:100%}
 .distributor-banner{max-height:220px;width:auto;margin:0 auto 24px;display:block}
 .contact-split{grid-template-columns:1.5fr 1fr;align-items:start}
 @media(max-width:900px){.contact-split{grid-template-columns:1fr;gap:32px}}
+
+.agency-card img{height:200px;border-radius:10px;margin-bottom:20px}
