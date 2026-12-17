@@ -1623,4 +1623,4 @@ img,video,canvas,svg{max-width:100%}
 .contact-split{grid-template-columns:1.5fr 1fr;align-items:start}
 @media(max-width:900px){.contact-split{grid-template-columns:1fr;gap:32px}}
 
-.agency-card img{height:200px;border-radius:10px;margin-bottom:20px}
+.agency-card img{height:auto;aspect-ratio:740/462;object-fit:cover;border-radius:10px;margin-bottom:20px}
