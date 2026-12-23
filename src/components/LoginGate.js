@@ -62,7 +62,7 @@ export default function LoginGate() {
         <img src="/images/hero.jpg" alt="" />
         <div className="login-art-text">
           <span className="login-eyebrow">NRB Industrial Bearings Limited</span>
-          <p>Ball, roller and needle bearings, manufactured in India and supplied worldwide.</p>
+          <p>NRB Industrial Bearings Limited is a leading manufacturer of ball and roller bearings for the industrial market.</p>
         </div>
       </div>
       <div className="login-panel">

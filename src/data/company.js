@@ -13,16 +13,17 @@ export const SITE_URL =
 export const company = {
   name: 'NRB Industrial Bearings Limited',
   short: 'NIBL',
-  tagline: 'Industrial bearings engineered for uptime.',
+  tagline: 'NRB Industrial Bearings Limited is a leading manufacturer of ball and roller bearings for the industrial market.',
   email: 'marketing@nibl.in',
   // Web3Forms access key (free): get it at https://web3forms.com with marketing@nibl.in.
   // Website forms email every enquiry to that inbox. Empty = forms fall back to mailto.
   formKey: '',
-  phone: '+91 22 4541 7500', // VERIFY
+  phone: '022-45417500',
+  fax: '9122 - 2270 4207',
   whatsapp: '', // VERIFY: e.g. '919800000000' (country code, no +). Button hides if empty.
   cin: '', // VERIFY
-  gstin: '', // VERIFY
-  hours: 'Mon–Sat, 9:30 am – 6:00 pm IST', // VERIFY
+  gstin: '27AADCN5657L1ZY',
+  hours: '',
   founded: { heritage: '1965', company: '2012' }, // VERIFY: brochure says "since 1965", old site says "established 2012"
   social: {
     linkedin: '',
@@ -34,37 +35,35 @@ export const company = {
 
 export const locations = [
   {
-    type: 'Corporate office',
+    type: 'Office Address',
     name: 'Mumbai',
-    // VERIFY: brochure = Fort 400 001; old website = Dhobi Talav 400 020
-    address: 'Dhannur, 2nd Floor, Sir P. M. Road, Fort, Mumbai 400 001, Maharashtra, India',
-    phone: '+91 22 4541 7500',
-    verify: true,
+    // wording as on nrbindustrialbearings.com
+    address: 'NRB Industrial Bearings Limited, 3rd floor, Metro House, Dhobi Talav, New Marine Lines Junction, Above Metro Cinemas, Mumbai 400020.',
+    phone: '022-45417500',
   },
   {
-    type: 'Plant + R&D centre',
+    type: 'Plant Address',
     name: 'Shendra, Chhatrapati Sambhajinagar',
-    // VERIFY: brochure PIN 431 201; old website PIN 431 154
-    address: 'B-18, Five Star MIDC Area, D-Zone, Shendra 431 201, Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India',
-    phone: '+91 240 262 2180',
-    verify: true,
+    address: 'NRB Industrial Bearing Ltd, B-18, B - Block, Five Star MIDC Area, Shendra, Chhatrapati Sambhajinagar, 431154 Maharashtra India',
+    phone: '[0240] 2622180',
   },
   {
-    type: 'Group plant',
-    name: 'NIBL-Korta, Bengaluru',
-    address: '163, 10th Main Road, Phase 3, Peenya, Bengaluru 560 058, Karnataka, India',
-    phone: '+91 80 2839 6422',
+    type: 'Zonal Office',
+    name: 'Bengaluru',
+    address: 'No.163, 10th Main Road, 3rd Phase, Peenya Industrial Area, Bengaluru- 560 058 INDIA',
+    phone: '',
   },
 ];
 
-// ISO 26000 and ISO 10002 were removed: they are guidance standards and
-// cannot be certified. Add certificate PDFs to /public/certificates/.
+// Certifications exactly as listed on nrbindustrialbearings.com
 export const certifications = [
-  { code: 'IATF 16949', label: 'Automotive quality management', pdf: '' },
-  { code: 'ISO 9001:2015', label: 'Quality management', pdf: '' },
-  { code: 'ISO 14001:2015', label: 'Environmental management', pdf: '' },
-  { code: 'ISO 45001:2018', label: 'Occupational health & safety', pdf: '' },
-  { code: 'ISO 50001:2018', label: 'Energy management', pdf: '' },
+  { code: 'IATF 16949', label: '', pdf: '' },
+  { code: 'ISO 9001-2015', label: '', pdf: '' },
+  { code: 'ISO 10002-2018', label: '', pdf: '' },
+  { code: 'ISO 14001-2015', label: '', pdf: '' },
+  { code: 'ISO 26000-2010', label: '', pdf: '' },
+  { code: 'ISO 45001-2018', label: '', pdf: '' },
+  { code: 'ISO 50001-2018', label: '', pdf: '' },
 ];
 
 // The supplied dimensional catalogue is stored under /public/downloads/.

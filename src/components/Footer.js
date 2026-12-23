@@ -1,7 +1,6 @@
 import LogoutButton from './LogoutButton';
 import Link from 'next/link';
 import Logo from './Logo';
-import Verify from './Verify';
 import { company, locations } from '@/data/company';
 
 export default function Footer() {
@@ -14,7 +13,7 @@ export default function Footer() {
           <div className="footer-brand">
             <div className="footer-logo"><Logo dark /></div>
             <p className="footer-tagline">
-              Ball, roller, needle, thrust and cam follower bearings for industrial OEMs and the aftermarket.
+              NRB Industrial Bearings Limited is a leading manufacturer of ball and roller bearings for the industrial market.
             </p>
             <div className="footer-contact-block">
               <p><a href={`mailto:${company.email}`}>{company.email}</a></p>
@@ -22,13 +21,13 @@ export default function Footer() {
             </div>
             <div className="footer-locations">
               {locations.map((l) => (
-                <div key={l.name} className="footer-loc">
+                <div key={l.type} className="footer-loc">
                   <strong>{l.name}</strong>
                   <span>{l.type}</span>
                 </div>
               ))}
             </div>
-            <Verify as="p" className="footer-cin">CIN: {company.cin || '——'} · GSTIN: {company.gstin || '——'}</Verify>
+            <p className="footer-cin">GSTIN - {company.gstin}</p>
           </div>
 
           {/* Column 2: Products */}
@@ -85,7 +84,7 @@ export default function Footer() {
           <span>© {year} {company.name}. All rights reserved.</span>
           <span className="footer-legal-links">
             <LogoutButton className="logout-footer" />
-            Privacy policy · Terms of use · <a href="/sitemap.xml">Sitemap</a>
+            <a href="/sitemap.xml">Sitemap</a>
           </span>
         </div>
       </div>

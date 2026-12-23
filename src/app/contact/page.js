@@ -1,27 +1,36 @@
 import { Suspense } from 'react';
-import Link from 'next/link';
 import RfqForm from '@/components/RfqForm';
-import Verify from '@/components/Verify';
 import { company, locations } from '@/data/company';
 
+// Wording from nrbindustrialbearings.com/contact.html
 export const metadata = {
-  title: 'Request a Quote & Contact',
-  description: 'Request a quote for NIBL bearings, ask for technical support or become a distributor. Contact our Mumbai office and Shendra plant.',
+  title: 'Contact Us',
+  description: 'NRB Industrial Bearings Limited, 3rd floor, Metro House, Dhobi Talav, New Marine Lines Junction, Above Metro Cinemas, Mumbai 400020.',
 };
 
 export default function ContactPage() {
+  const [mumbai, plant, zonal] = locations;
   return (
     <section className="page-top"><div className="wrap">
-      <div className="eyebrow">Contact &amp; quotes</div>
-      <h1 className="t" style={{ fontSize: 'clamp(28px,3.4vw,40px)' }}>Request a quote</h1>
-      <Verify as="p" className="lead" style={{ marginBottom: 36 }}>Tell us the part number or application. A sales engineer will reply within one working day.</Verify>
+      <h1 className="t" style={{ fontSize: 'clamp(28px,3.4vw,40px)', marginBottom: 36 }}>WE ARE READY TO HELP YOU</h1>
       <div className="split contact-split">
         <div><Suspense fallback={null}><RfqForm /></Suspense></div>
         <div className="side">
-          <div><h4>Sales &amp; marketing</h4><p><a href={`mailto:${company.email}`}>{company.email}</a></p><Verify as="p">{company.phone}</Verify></div>
-          <div><h4>Plant: Shendra</h4><p>{locations[1].phone}</p></div>
-          <div><h4>Find a distributor</h4><p><Link href="/distributor/" style={{ color: '#fff', textDecoration: 'underline' }}>Browse regional distributors →</Link></p></div>
-          <div><h4>Office hours</h4><Verify as="p">{company.hours}</Verify></div>
+          <div>
+            <h4>HEAD OFFICE INFO</h4>
+            <p><b>Mumbai Address :</b><br />{mumbai.address}</p>
+            <p>Tel : {mumbai.phone}<br />Fax : {company.fax}</p>
+            <p>Email : <a href={`mailto:${company.email}`} style={{ color: '#fff' }}>{company.email}</a></p>
+          </div>
+          <div>
+            <h4>PLANT ADDRESS</h4>
+            <p>{plant.address}</p>
+            <p>Tel : {plant.phone}</p>
+          </div>
+          <div>
+            <h4>ZONAL OFFICE</h4>
+            <p><b>Bengaluru Address :</b><br />{zonal.address}</p>
+          </div>
         </div>
       </div>
     </div></section>

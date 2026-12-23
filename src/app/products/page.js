@@ -1,21 +1,22 @@
 import { Suspense } from 'react';
 import ProductCatalog from '@/components/ProductCatalog';
-import { products } from '@/data/products';
 import { catalogueSummaryBySlug } from '@/data/catalogue';
 
 export const metadata = {
-  title: 'Bearing Products | Ball, Roller, Needle, Thrust & Track Bearings',
-  description: `Browse ${products.length} NIBL bearing families with dimensional specifications, ranges, and load ratings.`,
+  title: 'Product',
+  description: 'NRB Industrial Bearings Limited (NIBL) is a premier manufacturer of high-performance bearing solutions tailored to meet the diverse needs of various industrial applications.',
 };
 
 export default function ProductsPage() {
   return (
     <section className="page-top">
       <div className="wrap">
-        <p className="eyebrow">Product range</p>
-        <h1 className="t">Bearing Products</h1>
-        <p className="lead" style={{ maxWidth: 780, marginBottom: 32 }}>
-          Complete range of standard and specialized rolling bearings manufactured by NRB Industrial Bearings. Filter by category, bore, or outer diameter to find exact specifications.
+        <h1 className="t">Products</h1>
+        <p className="lead" style={{ maxWidth: 900, marginBottom: 12 }}>
+          NRB Industrial Bearings Limited (NIBL) is a premier manufacturer of high-performance bearing solutions tailored to meet the diverse needs of various industrial applications. With a robust bearings portfolio, we are committed to delivering products that enhance equipment efficiency, reduce operational costs, and maximise profitability.
+        </p>
+        <p style={{ maxWidth: 900, marginBottom: 32, color: 'var(--ink2)' }}>
+          Our range of bearings is engineered for durability, precision, and reliability, ensuring optimal performance in even the most demanding environments. By leveraging advanced materials and cutting-edge technology, NRB Industrial Bearings Limited provides solutions that extend the lifespan of your machinery, reduce downtime, and contribute to overall operational excellence.
         </p>
         <Suspense fallback={null}>
           <ProductCatalog catalogueSummaryBySlug={catalogueSummaryBySlug} />

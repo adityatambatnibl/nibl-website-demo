@@ -116,7 +116,7 @@ export default function Header() {
       {/* Top bar */}
       <div className="hdr-top">
         <div className="wrap hdr-top-inner">
-          <span className="hdr-top-left">Industrial bearings · Manufactured in India · Supplied worldwide</span>
+          <span className="hdr-top-left">NRB Industrial Bearings Limited</span>
           <div className="hdr-top-right">
             <a href={`mailto:${company.email}`}>{company.email}</a>
             {company.phone && <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a>}

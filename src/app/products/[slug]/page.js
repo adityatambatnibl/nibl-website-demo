@@ -144,58 +144,10 @@ export default async function ProductPage({ params }) {
             </section>
           )}
 
-          {/* Clean Application Engineering & Custom Sizing Card */}
-          <div
-            style={{
-              marginTop: 48,
-              padding: '28px 32px',
-              background: 'linear-gradient(135deg, #1b2430 0%, #2b3340 100%)',
-              color: '#ffffff',
-              borderRadius: 12,
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: 24,
-              flexWrap: 'wrap',
-            }}
-          >
-            <div style={{ maxWidth: 660 }}>
-              <span
-                style={{
-                  color: 'var(--red)',
-                  fontSize: 12,
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                }}
-              >
-                Engineering &amp; Custom Sizing
-              </span>
-              <h3 style={{ fontSize: 22, margin: '6px 0 8px', color: '#fff' }}>
-                Need a specific designation or custom operating tolerances?
-              </h3>
-              <p style={{ margin: 0, fontSize: 14, color: '#c5cdd8', lineHeight: 1.6 }}>
-                Share your shaft size, housing fit, operating speed, load conditions, or temperature requirements. Our application engineering team will verify radial clearance and recommend the optimum bearing configuration.
-              </p>
-            </div>
-            <Link
-              className="btn"
-              href={`/contact/?product=${encodeURIComponent(p.name)}`}
-              style={{
-                background: 'var(--red)',
-                borderColor: 'var(--red)',
-                color: '#fff',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              Consult Application Engineer →
-            </Link>
-          </div>
-
           {/* Related products */}
           {related.length > 0 && (
             <div className="related">
-              <h2 className="t" style={{ fontSize: 24 }}>Other {p.category.toLowerCase()} bearings</h2>
+              <h2 className="t" style={{ fontSize: 24 }}>Explore Related Bearing Types</h2>
               <div className="grid g4" style={{ marginTop: 20 }}>
                 {related.map((r) => (
                   <ProductCard
@@ -209,7 +161,7 @@ export default async function ProductPage({ params }) {
           )}
         </div>
       </section>
-      <CtaBand />
+      <CtaBand title="Request a Quote" button="Enquire Now" href="/contact/" />
     </>
   );
 }

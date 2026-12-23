@@ -25,11 +25,11 @@ export default function CareerForm() {
       <h2>FILL IN THE FORM TO APPLY</h2>
       <label>Your name<input name="Name" required autoComplete="name" /></label>
       <label>Your email<input name="Email" type="email" required autoComplete="email" /></label>
-      <label>Your number<input name="Phone" required autoComplete="tel" /></label>
-      <label>Your address<input name="Address" autoComplete="street-address" /></label>
-      <label>Your message<textarea name="Message" rows="5" placeholder="Position applied for, experience, qualification" /></label>
+      <label>Your Number<input name="Phone" required autoComplete="tel" /></label>
+      <label>Your Address<input name="Address" autoComplete="street-address" /></label>
+      <label>Your message (optional)<textarea name="Message" rows="5" /></label>
       <input type="text" name="_hp" tabIndex={-1} autoComplete="off" style={{ display: 'none' }} aria-hidden="true" />
-      <button className="btn" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Submit application'}</button>
+      <button className="btn" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'SEND MESSAGE'}</button>
       {status === 'error' && <p className="form-error">Sorry, that didn&apos;t go through. Please email your CV to {company.email}.</p>}
     </form>
   );

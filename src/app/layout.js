@@ -22,8 +22,8 @@ const GA_ID = 'G-XRD33LMDD5';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'NRB Industrial Bearings Limited | Ball, Roller & Needle Bearings Manufacturer', template: '%s | NRB Industrial Bearings' },
-  description: 'NIBL manufactures ball, roller, needle, thrust and cam follower bearings (5–460 mm) for gearboxes, textile, pumps, cranes, machine tools and more. Search by size and request a quote.',
+  title: { default: 'NRB Industrial Bearings | Ball & Roller Bearings Manufacturer | Top Bearing Manufacturers in India', template: '%s | NRB Industrial Bearings' },
+  description: 'NRB Industrial Bearings Limited is a leading manufacturer of ball and roller bearings for the industrial market.',
   openGraph: { type: 'website', siteName: company.name, images: ['/images/hero.jpg'] },
   // a site behind a login shouldn't appear in Google
   ...(LOGIN_ENABLED ? { robots: { index: false, follow: false } } : {}),

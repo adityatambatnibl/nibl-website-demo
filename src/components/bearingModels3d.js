@@ -57,7 +57,26 @@ function sealSeams(g, nPts, seg, closedTurn) {
   }
   n.needsUpdate = true;
 }
+// Cutaway mode (product thumbnails): a quarter is removed and the cut faces are capped.
+let CUT = null; // { start, length } of the REMOVED sector, in lathe angle phi
+let ASSEMBLED = false; // true = no exploded / pulled-out parts
+function capMesh(THREE, pts, mat, phi) {
+  const shape = new THREE.Shape(pts.map(([r, y]) => new THREE.Vector2(r, y)));
+  const m = new THREE.Mesh(new THREE.ShapeGeometry(shape), mat);
+  m.rotation.y = phi - Math.PI / 2;
+  m.userData.cap = true;
+  return m;
+}
 function lathe(THREE, pts, mat, seg = 160, phiStart = 0, phiLength = Math.PI * 2) {
+  if (CUT && Math.abs(phiLength - Math.PI * 2) < 1e-6) {
+    const a0 = CUT.start + CUT.length, len = Math.PI * 2 - CUT.length;
+    const g0 = new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), Math.round(seg * 0.75), a0, len);
+    g0.computeVertexNormals();
+    const grp = new THREE.Group();
+    grp.add(new THREE.Mesh(g0, mat));
+    grp.add(capMesh(THREE, pts, mat, a0), capMesh(THREE, pts, mat, a0 + len));
+    return grp;
+  }
   const g = new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg, phiStart, phiLength);
   g.computeVertexNormals();
   sealSeams(g, pts.length, seg, Math.abs(phiLength - Math.PI * 2) < 1e-6);
@@ -252,7 +271,7 @@ function cylindricalRoller(THREE, M, { d, D, B }) {
   // NU: outer ring with two ribs, plain inner ring
   g.add(lathe(THREE, [[D / 2 - ch, -hb], [D / 2, -hb + ch], [D / 2, hb - ch], [D / 2 - ch, hb], [rO - rib, hb], [rO - rib, hb - e], [rO, hb - e], [rO, -hb + e], [rO - rib, -hb + e], [rO - rib, -hb], [D / 2 - ch, -hb]], M.ring));
   const innerRing = lathe(THREE, [[d / 2 + ch, hb], [d / 2, hb - ch], [d / 2, -hb + ch], [d / 2 + ch, -hb], [rI, -hb], [rI, hb], [d / 2 + ch, hb]], M.race);
-  innerRing.position.y = B * 1.25; // NU inner ring is separable: shown pulled out so the rollers show
+  innerRing.position.y = ASSEMBLED ? 0 : B * 1.25; // NU inner ring is separable: shown pulled out so the rollers show
   g.add(innerRing);
   const Z = Math.max(9, Math.floor((2 * Math.PI * pr) / (Dw * 1.32)));
   const rg = rollerGeo(THREE, Dw / 2, Dw / 2, Lw);
@@ -304,7 +323,7 @@ function sphericalRoller(THREE, M, { d, D, B }) {
       inside.add(b);
     }
   }
-  inside.rotation.z = 0.55;
+  inside.rotation.z = ASSEMBLED ? 0 : 0.55;
   outerOnly.add(inside);
   return g;
 }
@@ -345,7 +364,7 @@ function taperRoller(THREE, M, { d, D, B }) {
     b.rotateY(-a);
     cone.add(b);
   }
-  cone.position.y = B * 1.05;
+  cone.position.y = ASSEMBLED ? 0 : B * 1.05;
   cup.add(cone);
   return g;
 }
@@ -368,7 +387,7 @@ function needleBearing(THREE, M, { d, D, B }, opts = {}) {
   hole.rotation.z = Math.PI / 2; hole.position.set((D / 2 + rO) / 2, 0, 0); g.add(hole);
   if (inner) {
     const ir = lathe(THREE, [[d / 2 + ch, hb], [d / 2, hb - ch], [d / 2, -hb + ch], [d / 2 + ch, -hb], [rI, -hb], [rI, hb], [d / 2 + ch, hb]], M.race);
-    if (opts.showNeedles) ir.position.y = B * 1.15; // inner ring is separable: shown pulled out so the needles show
+    if (opts.showNeedles && !ASSEMBLED) ir.position.y = B * 1.15; // inner ring is separable: shown pulled out so the needles show
     g.add(ir);
   }
   const Z = Math.max(12, Math.floor((2 * Math.PI * pr) / (Dw * (full ? 1.02 : 1.38))));
@@ -601,3 +620,33 @@ export const VIEW = {
   'housed-units': [-0.45, 0.2],
   'needle-sets': [-0.6, 0.35],
 };
+
+// Product thumbnail: assembled bearing with a quarter cut away (solid section faces),
+// rolling elements in the removed quarter taken out — like a catalogue cutaway picture.
+export function buildCutaway(THREE, M, type, opts = {}) {
+  CUT = { start: Math.PI / 2, length: Math.PI / 2 }; // removes the upper-right quarter (as viewed)
+  ASSEMBLED = true;
+  let g;
+  try { g = buildBearing(THREE, M, type, {}, opts); } finally { CUT = null; ASSEMBLED = false; }
+  if (!g) return g;
+  const inCut = (x, z) => {
+    if (Math.hypot(x, z) < 0.5) return false;
+    let phi = Math.atan2(x, z); // lathe angle
+    if (phi < 0) phi += Math.PI * 2;
+    return phi > Math.PI / 2 + 0.02 && phi < Math.PI - 0.02;
+  };
+  const drop = [];
+  g.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(g.matrixWorld).invert();
+  const v = new THREE.Vector3();
+  g.traverse((o) => {
+    if (!o.isMesh || o.userData.cap) return;
+    const t = o.geometry.type;
+    if (t === 'LatheGeometry' && o.geometry.parameters.phiLength < Math.PI * 2 - 1e-6) return; // cut rings
+    if (t === 'ExtrudeGeometry') return;
+    v.setFromMatrixPosition(o.matrixWorld).applyMatrix4(inv);
+    if (inCut(v.x, v.z)) drop.push(o);
+  });
+  drop.forEach((o) => o.parent.remove(o));
+  return g;
+}

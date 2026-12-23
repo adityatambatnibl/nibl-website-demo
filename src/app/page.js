@@ -1,16 +1,13 @@
 import Link from 'next/link';
-import { Suspense } from 'react';
-import QuickFind from '@/components/QuickFind';
 import CtaBand from '@/components/CtaBand';
 import HomeProdCard from '@/components/HomeProdCard';
-import StatsCounter from '@/components/StatsCounter';
 import { products } from '@/data/products';
 import { solutions, solutionImage } from '@/data/solutions';
 import { certifications } from '@/data/company';
 
 export const metadata = {
-  title: 'NRB Industrial Bearings Limited | Ball, Roller & Needle Bearings Manufacturer',
-  description: 'NIBL manufactures ball, roller, needle, thrust and cam follower bearings in India for gearboxes, machine tools, textile, mining, pumps, cranes and 14 other industries. Request a quote.',
+  title: { absolute: 'NRB Industrial Bearings | Ball & Roller Bearings Manufacturer | Top Bearing Manufacturers in India' },
+  description: 'NRB Industrial Bearings Limited is a leading manufacturer of ball and roller bearings for the industrial market.',
 };
 
 // Featured products for homepage grid — 8 items across 4 categories
@@ -39,57 +36,6 @@ const featuredSolutions = [
   'food-beverage',
 ];
 
-const stats = [
-  { value: '60+',        label: 'Years of bearing heritage' },
-  { value: '18+',        label: 'Product families' },
-  { value: '3',          label: 'Manufacturing plants' },
-  { value: '14+',        label: 'Industries served' },
-];
-
-const whyItems = [
-  {
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect x="4" y="4" width="24" height="24" rx="4" stroke="currentColor" strokeWidth="2" />
-        <path d="M10 16l4 4 8-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-    title: 'IATF 16949 Certified',
-    text: 'Automotive-grade quality management applied to every bearing we make.',
-  },
-  {
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <circle cx="16" cy="16" r="11" stroke="currentColor" strokeWidth="2" />
-        <circle cx="16" cy="16" r="5" stroke="currentColor" strokeWidth="2" />
-        <path d="M16 5v3M16 24v3M5 16h3M24 16h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-    ),
-    title: 'In-House R&D',
-    text: 'Design, testing and failure analysis under one roof at our Shendra centre.',
-  },
-  {
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M4 26L12 10l6 8 4-5 6 13H4z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      </svg>
-    ),
-    title: 'Indian-Made Quality',
-    text: 'Manufactured at two plants in Maharashtra — consistent, reliable, delivered on time.',
-  },
-  {
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <circle cx="16" cy="16" r="11" stroke="currentColor" strokeWidth="2" />
-        <path d="M8 16c0-4.4 3.6-8 8-8M24 16c0 4.4-3.6 8-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <path d="M16 5v22M5 16h22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="2 3" />
-      </svg>
-    ),
-    title: 'Exported Worldwide',
-    text: 'Supplied to OEMs and distributors across Asia, the Middle East, Europe and Africa.',
-  },
-];
-
 export default function Home() {
   const featuredProducts = featuredSlugs
     .map((s) => products.find((p) => p.slug === s))
@@ -106,19 +52,21 @@ export default function Home() {
         <div className="wrap hx-inner">
           <div className="hx-text">
             <h1 id="hero-heading" className="hx-h1">
-              Precision bearings,<br />
-              <span>built for uptime.</span>
+              NRB Industrial Bearings –<br />
+              <span>Top Bearing Manufacturers in India</span>
             </h1>
             <p className="hx-sub">
-              Ball, roller, needle, thrust and cam follower bearings from 5 to 460&nbsp;mm bore,
-              engineered for OEMs and distributors in India and worldwide.
+              NRB Industrial Bearings Limited, headquartered in Mumbai, is a prominent manufacturer in India,
+              specialising in a comprehensive range of ball and roller bearings designed primarily for the
+              industrial sector in both domestic and international markets. Established in October 2012,
+              NIBL has solidified its presence as a leading provider in the field.
             </p>
             <div className="hx-ctas">
-              <Link href="/products/" className="btn hx-btn">Browse products <span aria-hidden="true">→</span></Link>
-              <Link href="/contact/" className="btn hx-btn hx-btn--ghost">Request a quote</Link>
+              <Link href="/products/" className="btn hx-btn">View All Products <span aria-hidden="true">→</span></Link>
+              <Link href="/contact/" className="btn hx-btn hx-btn--ghost">Contact Us</Link>
             </div>
             <ul className="hx-certs" aria-label="Certifications">
-              {certifications.map((c) => <li key={c.code}>{c.code.replace(/:\d{4}$/, '')}</li>)}
+              {certifications.map((c) => <li key={c.code}>{c.code}</li>)}
             </ul>
           </div>
 
@@ -126,37 +74,41 @@ export default function Home() {
             <div className="hx-photo">
               <img
                 src="/images/reference/precision-bearings.jpg"
-                alt="NIBL deep groove ball, spherical roller and taper roller bearings"
+                alt="NRB Industrial Bearings"
                 width="1445" height="964"
                 fetchPriority="high"
               />
-            </div>
-            <div className="hx-chip hx-chip--a">
-              <strong>18+</strong><span>product<br />families</span>
-            </div>
-            <div className="hx-chip hx-chip--b">
-              <strong>IATF 16949</strong><span>automotive-grade quality</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── STATS STRIP ──────────────────────────────────────── */}
-      <div className="home-stats" aria-label="Company facts">
-        <Suspense fallback={null}>
-          <StatsCounter stats={stats} certifications={certifications} />
-        </Suspense>
-      </div>
+      {/* ── ABOUT (wording from nrbindustrialbearings.com) ──── */}
+      <section className="home-section home-about" aria-labelledby="about-heading">
+        <div className="wrap">
+          <p className="eyebrow">About Us</p>
+          <h2 id="about-heading" className="t">NRB Industrial Bearings – Top Bearing Manufacturers in India</h2>
+          <p className="home-about-text">
+            NIBL&apos;s industrial bearings find application across a diverse spectrum of industries, including
+            but not limited to machine tools, textiles, industrial gearboxes, cranes and conveyors, cement
+            production, mining and minerals, fluid machinery (such as pumps, fans, and blowers), harvesters,
+            metals, process industries (including fertiliser, sugar, paper, and pulp), bottling, canning,
+            packaging, medical equipment (such as X-ray and imaging machines), industrial electrical
+            components (including electric motors and circuit breakers), and industrial automation.
+          </p>
+          <Link href="/about/" className="read-more">Read More <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
 
       {/* ── PRODUCTS ─────────────────────────────────────────── */}
       <section className="home-section" id="products" aria-labelledby="prod-heading">
         <div className="wrap">
           <div className="home-sec-head">
             <div>
-              <p className="eyebrow">Our Product Range</p>
-              <h2 id="prod-heading" className="t">Precision bearings for every load, speed and environment</h2>
+              <p className="eyebrow">Products</p>
+              <h2 id="prod-heading" className="t">NRB Industrial Bearings manufactures a range of products to suit different applications</h2>
             </div>
-            <Link href="/products/" className="btn ghost home-sec-more">View all products</Link>
+            <Link href="/products/" className="btn ghost home-sec-more">View All Products</Link>
           </div>
           <div className="home-prod-grid">
             {featuredProducts.map((p) => (
@@ -171,10 +123,10 @@ export default function Home() {
         <div className="wrap">
           <div className="home-sec-head">
             <div>
-              <p className="eyebrow">Industries</p>
-              <h2 id="ind-heading" className="t">Bearing solutions across 14+ industries</h2>
+              <p className="eyebrow">Applications</p>
+              <h2 id="ind-heading" className="t">NRB Industrial&apos;s products are used across industries in different applications</h2>
             </div>
-            <Link href="/industrial-solutions/" className="btn ghost home-sec-more">All industries</Link>
+            <Link href="/industrial-solutions/" className="btn ghost home-sec-more">Industrial Solutions</Link>
           </div>
           <div className="home-ind-grid">
             {featuredIndustries.map((s) => (
@@ -188,7 +140,7 @@ export default function Home() {
                 <div className="home-icard-overlay" />
                 <div className="home-icard-body">
                   <h3 className="home-icard-name">{s.name}</h3>
-                  <span className="home-icard-cta">View bearings →</span>
+                  <span className="home-icard-cta">Read More →</span>
                 </div>
               </Link>
             ))}
@@ -196,56 +148,31 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── WHY NIBL ─────────────────────────────────────────── */}
-      <section className="home-section" id="why" aria-labelledby="why-heading">
-        <div className="wrap">
-          <div className="home-sec-head home-sec-head--center">
-            <div>
-              <p className="eyebrow">Why NIBL</p>
-              <h2 id="why-heading" className="t">The engineering edge behind every bearing</h2>
-            </div>
+      {/* ── TECHNICAL SUPPORT ──────────────────────────────── */}
+      <section className="home-section" id="support" aria-labelledby="ts-heading">
+        <div className="wrap home-ts">
+          <div>
+            <p className="eyebrow">Technical Support</p>
+            <h2 id="ts-heading" className="t">Bearing Selection, Bearing Life Calculations, Bearing Failure Analysis and Technical Training</h2>
           </div>
-          <div className="home-why-grid">
-            {whyItems.map((w) => (
-              <div key={w.title} className="home-why-card">
-                <div className="home-why-icon">{w.icon}</div>
-                <h3 className="home-why-title">{w.title}</h3>
-                <p className="home-why-text">{w.text}</p>
-              </div>
-            ))}
-          </div>
+          <Link href="/support/" className="btn ghost home-sec-more">Read More</Link>
         </div>
       </section>
-
-      {/* ── QUICK FIND BAND ──────────────────────────────────── */}
-      <div className="home-qf-band" aria-labelledby="qf-heading">
-        <div className="wrap home-qf-band-inner">
-          <div>
-            <h2 id="qf-heading" className="home-qf-band-title">Find the right bearing</h2>
-            <p className="home-qf-band-sub">Search by bore or outer diameter. All dimensions are from the NIBL dimensional catalogue.</p>
-          </div>
-          <div className="home-qf-band-form">
-            <Suspense fallback={null}>
-              <QuickFind />
-            </Suspense>
-          </div>
-        </div>
-      </div>
 
       {/* ── CERTIFICATIONS ───────────────────────────────────── */}
       <section className="home-section home-section--grey" id="quality" aria-labelledby="cert-heading">
         <div className="wrap">
           <div className="home-sec-head home-sec-head--center">
             <div>
-              <p className="eyebrow">Quality</p>
-              <h2 id="cert-heading" className="t">Certified at every level of manufacturing</h2>
+              <p className="eyebrow">Certifications</p>
+              <h2 id="cert-heading" className="t">IATF 16949, ISO 9001-2015, ISO 10002-2018, ISO 14001-2015, ISO 26000-2010, ISO 45001-2018, ISO 50001-2018.</h2>
             </div>
           </div>
           <div className="home-cert-grid">
             {certifications.map((c) => (
               <div key={c.code} className="home-cert-card">
                 <strong className="home-cert-code">{c.code}</strong>
-                <span className="home-cert-label">{c.label}</span>
+                {c.label && <span className="home-cert-label">{c.label}</span>}
                 {c.pdf && (
                   <a href={c.pdf} target="_blank" rel="noopener" className="home-cert-dl">
                     Download certificate ↗
@@ -262,35 +189,33 @@ export default function Home() {
         <div className="wrap">
           <div className="home-sec-head">
             <div>
-              <p className="eyebrow">News &amp; Exhibitions</p>
-              <h2 id="news-heading" className="t">NIBL at work and in the world</h2>
+              <h2 id="news-heading" className="t">News and Alerts</h2>
             </div>
           </div>
           <div className="home-news-grid">
             <div className="home-news-card">
-              <img src="/images/reference/home_1.jpg" alt="IMTEX 2025 Bangalore — NIBL exhibition" loading="lazy" />
+              <img src="/images/reference/home_1.jpg" alt="IMTEX 2025, Bangalore" loading="lazy" />
               <div className="home-news-body">
                 <span className="home-news-tag">Exhibition</span>
                 <h3 className="home-news-title">IMTEX 2025, Bangalore</h3>
-                <p className="home-news-text">NIBL showcased its full bearing portfolio at IMTEX 2025, India's premier machine tool exhibition, connecting with engineers and procurement teams from across the country.</p>
+                <p className="home-news-text">NRB Industrial Bearings Limited Makes a Strong Impact at IMTEX 2025</p>
               </div>
             </div>
             <div className="home-news-card">
-              <img src="/images/reference/BIG-5-Global-2023-3.webp" alt="BIG 5 Global 2023 — NIBL exhibition" loading="lazy" />
+              <img src="/images/reference/BIG-5-Global-2023-3.webp" alt="BIG 5 Global 2023" loading="lazy" />
               <div className="home-news-body">
                 <span className="home-news-tag">Exhibition</span>
-                <h3 className="home-news-title">BIG 5 Global 2023, Dubai</h3>
-                <p className="home-news-text">NIBL participated in BIG 5 Global in Dubai, reaching construction and infrastructure customers across the Middle East and Africa with its industrial bearing range.</p>
+                <h3 className="home-news-title">BIG 5 Global 2023</h3>
+                <p className="home-news-text">NRB Industrial Bearings Limited Shines at BIG 5 Global 2023 Exhibition in Dubai</p>
               </div>
             </div>
             <div className="home-news-card home-news-card--cta">
-              <img src="/images/brochure/product-portfolio-cover.jpg" alt="NIBL Product Profile 2026 brochure cover" loading="lazy" className="home-news-cover" />
+              <img src="/images/brochure/product-portfolio-cover.jpg" alt="Portfolio Brochure" loading="lazy" className="home-news-cover" />
               <div className="home-news-body">
                 <span className="home-news-tag">Portfolio</span>
-                <h3 className="home-news-title">NIBL Product Profile 2026</h3>
-                <p className="home-news-text">The complete overview of our bearing range, applications and certifications in one brochure.</p>
+                <h3 className="home-news-title">Portfolio Brochure</h3>
                 <a href="/certificates/NIBL-Product-Profile-2026.pdf" target="_blank" rel="noopener" className="btn home-news-btn">
-                  Download PDF <span aria-hidden="true">↓</span>
+                  Download <span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
@@ -299,10 +224,7 @@ export default function Home() {
       </section>
 
       {/* ── CTA BAND ─────────────────────────────────────────── */}
-      <CtaBand
-        title="Have an application requirement?"
-        text="Send us a part number, drawing or application description. A sales engineer will reply within one working day."
-      />
+      <CtaBand title="Find our distributor" text="" button="Click Here" href="/distributor/" />
     </>
   );
 }

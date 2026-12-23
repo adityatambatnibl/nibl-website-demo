@@ -132,8 +132,8 @@ export default function ProductCatalog({ catalogueSummaryBySlug = {} }) {
           target="_blank"
           rel="noopener"
         >
-          <img src="/images/brochure/portfolio-page1.jpg" alt="NRB Industrial Product Portfolio brochure cover" loading="lazy" />
-          <span>Product Portfolio brochure</span>
+          <img src="/images/brochure/portfolio-page1.jpg" alt="PORTFOLIO BROCHURE" loading="lazy" />
+          <span>PORTFOLIO BROCHURE</span>
         </a>
 
       </aside>

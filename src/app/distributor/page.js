@@ -51,9 +51,8 @@ export default function DistributorPage() {
   const [region, setRegion] = useState('NORTH');
   return (
     <section className="page-top distributor-page"><div className="wrap">
-      <img className="distributor-banner" src="/images/reference/distributor.png" alt="NRB Industrial Bearings distributor network" />
-      <p className="eyebrow">Distribution network</p>
-      <h1 className="t">Find our distributor</h1>
+      <img className="distributor-banner" src="/images/reference/distributor.png" alt="Distributor" />
+      <h1 className="t">View All India Distributor</h1>
       <div className="region-tabs" role="tablist">
         {Object.keys(regions).map((name) => <button key={name} className={region === name ? 'active' : ''} onClick={() => setRegion(name)} role="tab" aria-selected={region === name}>{name}</button>)}
       </div>
