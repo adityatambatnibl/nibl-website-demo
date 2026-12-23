@@ -1,3 +1,4 @@
+import LogoutButton from './LogoutButton';
 import Link from 'next/link';
 import Logo from './Logo';
 import Verify from './Verify';
@@ -83,6 +84,7 @@ export default function Footer() {
         <div className="footer-bottom">
           <span>© {year} {company.name}. All rights reserved.</span>
           <span className="footer-legal-links">
+            <LogoutButton className="logout-footer" />
             Privacy policy · Terms of use · <a href="/sitemap.xml">Sitemap</a>
           </span>
         </div>

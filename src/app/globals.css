@@ -1638,3 +1638,52 @@ img,video,canvas,svg{max-width:100%}
 }
 .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 @media(max-width:980px){.filters .chip small{margin-left:6px;opacity:.7}}
+
+/* ── Login screen (src/components/LoginGate.js) ── */
+.login-screen{display:none}
+html.login-on:not(.nibl-auth) .site-shell{display:none}
+html.login-on:not(.nibl-auth) .login-screen{display:grid;position:fixed;inset:0;z-index:1000;grid-template-columns:1.1fr 1fr;background:#fff;overflow:auto}
+html.login-on:not(.nibl-auth) body{overflow:hidden}
+.login-art{position:relative;overflow:hidden;background:var(--steel)}
+.login-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:loginZoom 18s ease-out both}
+.login-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,28,.15) 30%,rgba(20,23,28,.85))}
+.login-art-text{position:absolute;left:48px;right:48px;bottom:48px;z-index:1;color:#fff;animation:loginUp .8s .2s cubic-bezier(.2,.7,.2,1) both}
+.login-eyebrow{display:inline-block;font:700 12px var(--font-head);letter-spacing:.14em;text-transform:uppercase;border-left:3px solid var(--red);padding-left:10px;margin-bottom:12px}
+.login-art-text p{font:600 clamp(20px,2.2vw,28px)/1.3 var(--font-head);max-width:460px}
+.login-panel{display:grid;place-items:center;padding:40px 24px;background:var(--bg)}
+.login-card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:36px 32px;box-shadow:0 24px 48px -28px rgba(20,23,28,.35);display:flex;flex-direction:column;animation:loginUp .6s cubic-bezier(.2,.7,.2,1) both}
+.login-logo{height:56px;width:auto;align-self:flex-start;margin-bottom:22px}
+.login-card h1{font-size:26px;margin-bottom:6px}
+.login-sub{color:var(--mut);font-size:14px;margin-bottom:22px}
+.login-card label{font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.login-card input[type=text],.login-card input[type=password],.login-card #login-id{width:100%;height:46px;border:1px solid #cfd4db;border-radius:8px;padding:0 14px;font:inherit;font-size:15px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.login-card input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.15)}
+.login-card #login-id{margin-bottom:16px}
+.login-pw{position:relative;margin-bottom:14px}
+.login-pw input{padding-right:70px!important}
+.login-pw button{position:absolute;right:6px;top:6px;height:34px;padding:0 12px;border:0;background:none;color:var(--ink2);font-size:13px;font-weight:600;border-radius:6px}
+.login-pw button:hover{background:var(--bg)}
+.login-remember{display:flex!important;align-items:center;gap:8px;font-weight:500!important;color:var(--ink2);margin-bottom:16px!important;cursor:pointer}
+.login-remember input{width:16px;height:16px;accent-color:var(--red)}
+.login-error{background:#FDECEE;color:var(--red-d);border:1px solid #F5C2CA;border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:14px;animation:loginShake .35s}
+.login-btn{height:48px;border:0;border-radius:8px;background:var(--red);color:#fff;font:700 15px var(--font-head);letter-spacing:.02em;transition:background .2s,transform .15s}
+.login-btn:hover:not(:disabled){background:var(--red-d)}
+.login-btn:active:not(:disabled){transform:scale(.98)}
+.login-btn:disabled{opacity:.55;cursor:not-allowed}
+.login-help{font-size:13px;color:var(--mut);margin-top:18px;text-align:center}
+.login-help a{color:var(--red);text-decoration:none;font-weight:600}
+.logout-btn{background:none;border:0;color:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:3px;padding:0;opacity:.9}
+.logout-btn:hover{opacity:1}
+.logout-footer{margin-right:14px}
+@keyframes loginUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes loginZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes loginShake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(max-width:860px){
+  html.login-on:not(.nibl-auth) .login-screen{grid-template-columns:1fr;grid-template-rows:200px 1fr}
+  .login-art-text{left:24px;right:24px;bottom:20px}
+  .login-art-text p{display:none}
+  .login-art-text{bottom:70px}
+  .login-panel{align-items:start;padding:24px 16px 40px}
+  .login-card{padding:28px 22px;margin-top:-56px;position:relative;z-index:2}
+}
+@media(prefers-reduced-motion:reduce){.login-art img,.login-art-text,.login-card,.login-error{animation:none}}

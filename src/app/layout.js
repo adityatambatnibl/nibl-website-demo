@@ -11,6 +11,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import MotionInit from '@/components/MotionInit';
+import LoginGate, { loginBootScript } from '@/components/LoginGate';
+import { LOGIN_ENABLED } from '@/data/login';
 import Script from 'next/script';
 import { company, SITE_URL, locations } from '@/data/company';
 
@@ -23,6 +25,8 @@ export const metadata = {
   title: { default: 'NRB Industrial Bearings Limited | Ball, Roller & Needle Bearings Manufacturer', template: '%s | NRB Industrial Bearings' },
   description: 'NIBL manufactures ball, roller, needle, thrust and cam follower bearings (5–460 mm) for gearboxes, textile, pumps, cranes, machine tools and more. Search by size and request a quote.',
   openGraph: { type: 'website', siteName: company.name, images: ['/images/hero.jpg'] },
+  // a site behind a login shouldn't appear in Google
+  ...(LOGIN_ENABLED ? { robots: { index: false, follow: false } } : {}),
 };
 
 // Organization structured data for Google
@@ -38,13 +42,17 @@ const orgLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={LOGIN_ENABLED ? 'login-on' : undefined} suppressHydrationWarning>
+      <head>{LOGIN_ENABLED && <script dangerouslySetInnerHTML={{ __html: loginBootScript }} />}</head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        <LoginGate />
+        <div className="site-shell">
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <WhatsAppButton />
+        </div>
         <MotionInit />
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
         <Script id="ga" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}</Script>

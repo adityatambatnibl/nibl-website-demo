@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
+import LogoutButton from './LogoutButton';
 import Logo from './Logo';
 import { company } from '@/data/company';
 
@@ -119,6 +120,7 @@ export default function Header() {
           <div className="hdr-top-right">
             <a href={`mailto:${company.email}`}>{company.email}</a>
             {company.phone && <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a>}
+            <LogoutButton />
           </div>
         </div>
       </div>

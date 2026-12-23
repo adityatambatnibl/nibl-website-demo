@@ -105,7 +105,6 @@ export default function Home() {
       <section className="hx" aria-labelledby="hero-heading">
         <div className="wrap hx-inner">
           <div className="hx-text">
-            <p className="hx-badge"><span className="hx-dot" aria-hidden="true" />Bearing heritage since 1965 · Made in India</p>
             <h1 id="hero-heading" className="hx-h1">
               Precision bearings,<br />
               <span>built for uptime.</span>
