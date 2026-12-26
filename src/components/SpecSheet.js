@@ -409,8 +409,12 @@ export default function SpecSheet({ slug, row, types, group, groups, desig, noMo
       {view === 'spec' ? (
         <div className="spec-body">
           <div className="spec-row">
-            <figure className="spec-fig"><img src={typeDrawing(slug, t.type)} alt={`${t.desig} drawing`} /></figure>
-            <Table title="Dimensions" rows={cfg.dims} row={row} t={t} />
+            <figure className="spec-fig spec-fig--main"><img src={typeDrawing(slug, t.type)} alt={`${t.desig} drawing`} /></figure>
+            <div className="spec-col">
+              <Table title="Dimensions" rows={cfg.dims} row={row} t={t} />
+              <Table title={cfg.calcTitle || 'Calculation data'} rows={cfg.calc} row={row} t={t} />
+              {cfg.note && <p className="dg-note">{cfg.note}</p>}
+            </div>
           </div>
           {cfg.mount && (
             <div className="spec-row">
@@ -418,8 +422,6 @@ export default function SpecSheet({ slug, row, types, group, groups, desig, noMo
               <Table title="Abutment dimensions" rows={cfg.abut} row={row} t={t} />
             </div>
           )}
-          <Table title={cfg.calcTitle || 'Calculation data'} rows={cfg.calc} row={row} t={t} />
-          {cfg.note && <p className="dg-note" style={{ marginTop: 10 }}>{cfg.note}</p>}
           {cfg.related && (() => {
             const rel = cfg.related(row, t);
             return rel.items.length ? (

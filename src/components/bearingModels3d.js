@@ -590,13 +590,14 @@ function bottomRoller(THREE, M, { d, D, B }, opts = {}) {
   g.add(windowCage(THREE, M, pr, Z, Lw, 0.6, Math.max(0.4, (2 * Math.PI * pr) / Z - Dw * 1.02), 0, Dw * 0.25));
   // holder cap clamped over the top of the outer ring (top = -Z in the viewer)
   const capT = 1.8, span = holder ? 1.9 : 0;
-  const capY = Math.min(hb1, hb + 1.2);
+  const capY = hb + 1.2; // cap overhangs the outer ring faces so its turned-down edges clear the ring
   if (holder) {
-    const r0 = D / 2 - 0.25, r1 = r0 + capT;
+    const r0 = D / 2 + 0.05, r1 = r0 + capT; // sits just on the crown, never inside the outer ring
     const capProfile = [[r0, -capY], [r1, -capY], [r1, capY], [r0, capY], [r0, -capY]];
     g.add(lathe(THREE, capProfile, M.rubber, 64, Math.PI - span / 2, span));
     // turned-down edges gripping the outer ring faces
-    for (const sy of [1, -1]) g.add(lathe(THREE, [[roIn + Dw * 0.2, sy * capY - (sy > 0 ? 0.9 : 0)], [r1, sy * capY - (sy > 0 ? 0.9 : 0)], [r1, sy * capY + (sy > 0 ? 0 : 0.9)], [roIn + Dw * 0.2, sy * capY + (sy > 0 ? 0 : 0.9)], [roIn + Dw * 0.2, sy * capY - (sy > 0 ? 0.9 : 0)]], M.rubber, 48, Math.PI - span * 0.35, span * 0.7));
+    // (they stop at the cap's inner radius r0 so no surface overlaps the cap: no flicker)
+    for (const sy of [1, -1]) { const ya = sy > 0 ? capY - 0.9 : -capY, yb = sy > 0 ? capY : -capY + 0.9; g.add(lathe(THREE, [[roIn + Dw * 0.2, ya], [r0, ya], [r0, yb], [roIn + Dw * 0.2, yb], [roIn + Dw * 0.2, ya]], M.rubber, 48, Math.PI - span * 0.35, span * 0.7)); }
     if (holder === 'SL') {
       // side lugs: legs at both ends of the cap
       const B2 = opts.B2 && opts.B2 > B ? opts.B2 : B + 4;
@@ -823,7 +824,7 @@ function housedUnit(THREE, M, size, opts = {}) {
     foot.quadraticCurveTo(-L / 2, A / 2, -L / 2, A / 2 - rr); foot.lineTo(-L / 2, -A / 2 + rr); foot.quadraticCurveTo(-L / 2, -A / 2, -L / 2 + rr, -A / 2);
     if (kind === 'pillow') {
       for (const sx of [-1, 1]) {
-        const p = new THREE.Path(), cx = sx * J / 2, hl = Math.max(0, (N1 - N) / 2), r = N / 2;
+        const p = new THREE.Path(), cx = sx * J / 2, hl = Math.max(0, (N1 - N) / 2), r = N / 2 + 0.6;
         p.moveTo(cx - hl, -r); p.absarc(cx - hl, 0, r, -Math.PI / 2, Math.PI / 2, true); p.lineTo(cx + hl, r); p.absarc(cx + hl, 0, r, Math.PI / 2, -Math.PI / 2, true); p.closePath();
         foot.holes.push(p);
       }
@@ -839,7 +840,7 @@ function housedUnit(THREE, M, size, opts = {}) {
     body.quadraticCurveTo(R * 0.95, yb + (H - H1) * 0.35, R * Math.cos(-0.35), R * Math.sin(-0.35));
     body.absarc(0, 0, R, -0.35, Math.PI + 0.35, false);
     body.quadraticCurveTo(-R * 0.95, yb + (H - H1) * 0.35, -bw, yb);
-    body.holes.push(circlePath(THREE, 0, 0, Rb));
+    body.holes.push(circlePath(THREE, 0, 0, Rb + 0.8)); // + bevel: ExtrudeGeometry bevel shrinks holes
     n.add(ext(THREE, body, W - 1.6, M.housing, -W / 2 + 0.8, 0.8));
     // ribs from the body down to the foot ends
     for (const sx of [-1, 1]) {
@@ -856,30 +857,30 @@ function housedUnit(THREE, M, size, opts = {}) {
     const rc = L * 0.16, s = new THREE.Shape();
     s.moveTo(-L / 2 + rc, -L / 2); s.lineTo(L / 2 - rc, -L / 2); s.quadraticCurveTo(L / 2, -L / 2, L / 2, -L / 2 + rc); s.lineTo(L / 2, L / 2 - rc);
     s.quadraticCurveTo(L / 2, L / 2, L / 2 - rc, L / 2); s.lineTo(-L / 2 + rc, L / 2); s.quadraticCurveTo(-L / 2, L / 2, -L / 2, L / 2 - rc); s.lineTo(-L / 2, -L / 2 + rc); s.quadraticCurveTo(-L / 2, -L / 2, -L / 2 + rc, -L / 2);
-    for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) s.holes.push(circlePath(THREE, x * J / 2, y * J / 2, N / 2));
-    s.holes.push(circlePath(THREE, 0, 0, Rb));
+    for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) s.holes.push(circlePath(THREE, x * J / 2, y * J / 2, N / 2 + 0.6));
+    s.holes.push(circlePath(THREE, 0, 0, Rb + 0.6));
     const z0 = -A / 2;
-    n.add(ext(THREE, s, A1 - 1.2, M.housing, z0 + 0.6, 0.6));
+    n.add(ext(THREE, s, A1 - 1.4, M.housing, z0 + 0.7, 0.6)); // kept 0.1 off the boss face (no z-fighting)
     n.add(boss(h.Dboss ? h.Dboss / 2 : Rb + Math.max(4, D * 0.14), z0, z0 + A));
     n.add(nipple(THREE, M, 0, (h.Dboss ? h.Dboss / 2 : Rb + D * 0.14) - 0.5, z0 + A * 0.62, [0, 1, 0]));
   } else if (kind === 'flange2') {
     const H = h.H || D * 2.4, J = h.J || H * 0.76, L = h.L || D * 1.45, A = h.A || ins.C * 2.3, A1 = h.A1 || A * 0.42;
     const re = Math.max((H - J) / 2, 5), N = h.N || boltHole(h.bolt) || re * 0.9;
     const s = hullShape(THREE, [[-J / 2, 0, re], [J / 2, 0, re], [0, 0, L / 2]]);
-    for (const sx of [-1, 1]) s.holes.push(circlePath(THREE, sx * J / 2, 0, N / 2));
-    s.holes.push(circlePath(THREE, 0, 0, Rb));
+    for (const sx of [-1, 1]) s.holes.push(circlePath(THREE, sx * J / 2, 0, N / 2 + 0.6));
+    s.holes.push(circlePath(THREE, 0, 0, Rb + 0.6));
     const z0 = -A / 2;
-    n.add(ext(THREE, s, A1 - 1.2, M.housing, z0 + 0.6, 0.6));
+    n.add(ext(THREE, s, A1 - 1.4, M.housing, z0 + 0.7, 0.6));
     const Rbo = Math.min(L / 2 - 1, Rb + Math.max(4, D * 0.14));
     n.add(boss(Rbo, z0, z0 + A));
     n.add(nipple(THREE, M, 0, Rbo - 0.5, z0 + A * 0.62, [0, 1, 0]));
   } else if (kind === 'round') {
     const Do = h.H || D * 2.3, pcd = h.PCD || Do * 0.8, A = h.A || ins.C * 2, t = h.t || Math.max(4, A * 0.3), holes = h.holes || 3, N = boltHole(h.bolt) || Do * 0.09;
     const s = new THREE.Shape(); s.absarc(0, 0, Do / 2, 0, Math.PI * 2, false);
-    for (let i = 0; i < holes; i++) { const a = Math.PI / 2 + (i / holes) * Math.PI * 2; s.holes.push(circlePath(THREE, (pcd / 2) * Math.cos(a), (pcd / 2) * Math.sin(a), N / 2)); }
-    s.holes.push(circlePath(THREE, 0, 0, Rb));
+    for (let i = 0; i < holes; i++) { const a = Math.PI / 2 + (i / holes) * Math.PI * 2; s.holes.push(circlePath(THREE, (pcd / 2) * Math.cos(a), (pcd / 2) * Math.sin(a), N / 2 + 0.5)); }
+    s.holes.push(circlePath(THREE, 0, 0, Rb + 0.5));
     const z0 = -A / 2;
-    n.add(ext(THREE, s, t - 1, M.housing, z0 + 0.5, 0.5));
+    n.add(ext(THREE, s, t - 1.2, M.housing, z0 + 0.6, 0.5));
     n.add(boss(Rb + Math.max(3, D * 0.1), z0, z0 + A));
   } else if (kind === 'takeup') {
     // take-up housing (as the NIBL YTU photo): a block that slides in a frame. Guide grooves on the
@@ -890,7 +891,7 @@ function housedUnit(THREE, M, size, opts = {}) {
     s.moveTo(-w / 2, yTop); s.lineTo(w / 2, yTop); s.lineTo(w / 2, Math.max(yBot + r, -r * 0.2));
     s.absarc(0, Math.max(yBot + r, -r * 0.2), w / 2, 0, -Math.PI, true);
     s.lineTo(-w / 2, yTop);
-    s.holes.push(circlePath(THREE, 0, 0, Rb));
+    s.holes.push(circlePath(THREE, 0, 0, Rb + 0.8));
     n.add(ext(THREE, s, A - 1.6, M.housing, -A / 2 + 0.8, 0.8));
     // guide grooves (left and right faces)
     const gl = yTop - Math.max(yBot + r, -r * 0.2) + 2;

@@ -517,6 +517,10 @@ export default function BearingTable({
         >
           <div className="bt-dim-modal">
             <div className="bt-dim-modal-head">
+              <div className="bt-dim-head-main">
+              {bearingPhoto && hasSpec(slug) && (
+                <img src={bearingPhoto} alt="" className="bt-dim-head-photo" />
+              )}
               <div>
                 <span className="tag" style={{ background: '#1b2430', color: '#fff', fontSize: 11 }}>
                   {productName}
@@ -524,9 +528,10 @@ export default function BearingTable({
                 <h3 style={{ fontSize: 24, margin: '6px 0 2px', color: 'var(--ink)' }}>
                   {selectedRow.desig}
                 </h3>
-                <span style={{ fontSize: 12, color: 'var(--mut)', fontFamily: 'var(--font-mono), monospace' }}>
+                <span className="bt-dim-head-series">
                   Series: {activeGroup.label}
                 </span>
+              </div>
               </div>
               <button
                 type="button"
@@ -541,7 +546,7 @@ export default function BearingTable({
             <div className="bt-dim-modal-body">
               {/* Photo & Schematic Row */}
               <div className={`bt-dim-visual-split${bearingPhoto ? '' : ' no-photo'}${hasSpec(slug) ? ' spec-mode' : ''}`}>
-                {bearingPhoto && (
+                {bearingPhoto && !hasSpec(slug) && (
                   <div className="bt-dim-photo-box">
                     <span className="bt-dim-box-label">Product Photo</span>
                     <img

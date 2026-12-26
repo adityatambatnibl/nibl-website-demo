@@ -1759,3 +1759,24 @@ html.login-on:not(.nibl-auth) body{overflow:hidden}
   .spec-table .v .in{display:block;margin-top:2px}
   .spec-table td.dsc{font-size:13px}
 }
+/* Spec popup: photo in header, drawing beside all data, no nested boxes */
+.bt-dim-head-main{display:flex;align-items:center;gap:16px;min-width:0}
+.bt-dim-head-photo{width:76px;height:76px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px;flex:none}
+.bt-dim-head-series{font-size:13px;color:var(--mut)}
+.bt-dim-modal .spec-sheet{border:0;border-radius:0;overflow:visible}
+.bt-dim-modal .spec-sheet .dg-viewtabs{padding:0;gap:22px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.bt-dim-modal .spec-sheet .dg-viewtabs button{font-size:14px;padding:8px 0;margin-bottom:-1px}
+.bt-dim-modal .spec-sheet .spec-types{padding:0;margin:0 0 14px}
+.bt-dim-modal .spec-body{padding:0 0 6px}
+.spec-row:has(.spec-fig--main){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.spec-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.spec-col .dg-note{margin:0}
+.spec-fig--main{position:sticky;top:0;background:#fff}
+.spec-fig--main img{max-height:300px;width:auto;max-width:100%}
+.bt-dim-modal .spec-fig{background:#fff;border-color:#e6e9ee}
+@media(max-width:760px){
+  .spec-row:has(.spec-fig--main){grid-template-columns:1fr}
+  .spec-fig--main{position:static}
+  .spec-fig--main img{max-height:240px}
+  .bt-dim-head-photo{width:56px;height:56px}
+}
