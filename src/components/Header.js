@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
 import LogoutButton from './LogoutButton';
 import Logo from './Logo';
+import ThemeToggle from './ThemeToggle';
 import { company } from '@/data/company';
 
 const productMenu = [
@@ -241,6 +242,7 @@ export default function Header() {
           </nav>
 
           <div className="hdr-actions">
+            <ThemeToggle />
             <Link href="/contact/" className="btn hdr-quote-btn">Get a Quote</Link>
             <button
               className="hdr-burger"

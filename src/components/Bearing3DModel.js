@@ -68,8 +68,10 @@ export default function Bearing3DModel({ type = 'deep-groove-ball', d, D, B, var
       const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(radius, radius * 1.3, radius * 1.6); scene.add(key);
       const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.set(-radius * 1.3, radius * 0.5, -radius); scene.add(rim);
 
-      const camera = new THREE.PerspectiveCamera(32, w / h, 0.1, radius * 40);
+      // near/far kept tight round the model: a 0.1 near plane wastes depth precision and makes close
+      // surfaces flicker (z-fighting). Closest zoom is dist*0.5, so nothing comes nearer than ~0.6 radius.
       const dist = (radius / Math.sin(THREE.MathUtils.degToRad(16))) * 0.92;
+      const camera = new THREE.PerspectiveCamera(32, w / h, radius * 0.25, dist * 2 + radius * 3);
       camera.position.set(0, radius * 0.25, dist);
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;

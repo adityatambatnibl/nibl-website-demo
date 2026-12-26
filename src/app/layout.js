@@ -14,6 +14,9 @@ import MotionInit from '@/components/MotionInit';
 import LoginGate, { loginBootScript } from '@/components/LoginGate';
 import { LOGIN_ENABLED } from '@/data/login';
 import Script from 'next/script';
+
+// Applies the saved light/dark choice before first paint (see ThemeToggle).
+const themeBootScript = "try{if(localStorage.getItem('nibl-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}";
 import { company, SITE_URL, locations } from '@/data/company';
 
 // Same Google Analytics property as the live site, so visitor history continues
@@ -43,7 +46,7 @@ const orgLd = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={LOGIN_ENABLED ? 'login-on' : undefined} suppressHydrationWarning>
-      <head>{LOGIN_ENABLED && <script dangerouslySetInnerHTML={{ __html: loginBootScript }} />}</head>
+      <head><script dangerouslySetInnerHTML={{ __html: themeBootScript }} />{LOGIN_ENABLED && <script dangerouslySetInnerHTML={{ __html: loginBootScript }} />}</head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
         <LoginGate />

@@ -858,30 +858,33 @@ function housedUnit(THREE, M, size, opts = {}) {
     s.moveTo(-L / 2 + rc, -L / 2); s.lineTo(L / 2 - rc, -L / 2); s.quadraticCurveTo(L / 2, -L / 2, L / 2, -L / 2 + rc); s.lineTo(L / 2, L / 2 - rc);
     s.quadraticCurveTo(L / 2, L / 2, L / 2 - rc, L / 2); s.lineTo(-L / 2 + rc, L / 2); s.quadraticCurveTo(-L / 2, L / 2, -L / 2, L / 2 - rc); s.lineTo(-L / 2, -L / 2 + rc); s.quadraticCurveTo(-L / 2, -L / 2, -L / 2 + rc, -L / 2);
     for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) s.holes.push(circlePath(THREE, x * J / 2, y * J / 2, N / 2 + 0.6));
-    s.holes.push(circlePath(THREE, 0, 0, Rb + 0.6));
+    const Rbo = h.Dboss ? h.Dboss / 2 : Rb + Math.max(4, D * 0.14);
+    // plate stops 0.5 inside the boss wall: no plate face ever lies on a boss face (no flicker)
+    s.holes.push(circlePath(THREE, 0, 0, Rbo - 0.5 + 0.6));
     const z0 = -A / 2;
-    n.add(ext(THREE, s, A1 - 1.4, M.housing, z0 + 0.7, 0.6)); // kept 0.1 off the boss face (no z-fighting)
-    n.add(boss(h.Dboss ? h.Dboss / 2 : Rb + Math.max(4, D * 0.14), z0, z0 + A));
-    n.add(nipple(THREE, M, 0, (h.Dboss ? h.Dboss / 2 : Rb + D * 0.14) - 0.5, z0 + A * 0.62, [0, 1, 0]));
+    n.add(ext(THREE, s, A1 - 1.4, M.housing, z0 + 0.7, 0.6));
+    n.add(boss(Rbo, z0, z0 + A));
+    n.add(nipple(THREE, M, 0, Rbo - 0.5, z0 + A * 0.62, [0, 1, 0]));
   } else if (kind === 'flange2') {
     const H = h.H || D * 2.4, J = h.J || H * 0.76, L = h.L || D * 1.45, A = h.A || ins.C * 2.3, A1 = h.A1 || A * 0.42;
     const re = Math.max((H - J) / 2, 5), N = h.N || boltHole(h.bolt) || re * 0.9;
     const s = hullShape(THREE, [[-J / 2, 0, re], [J / 2, 0, re], [0, 0, L / 2]]);
     for (const sx of [-1, 1]) s.holes.push(circlePath(THREE, sx * J / 2, 0, N / 2 + 0.6));
-    s.holes.push(circlePath(THREE, 0, 0, Rb + 0.6));
+    const Rbo = Math.min(L / 2 - 1, Rb + Math.max(4, D * 0.14));
+    s.holes.push(circlePath(THREE, 0, 0, Rbo - 0.5 + 0.6));
     const z0 = -A / 2;
     n.add(ext(THREE, s, A1 - 1.4, M.housing, z0 + 0.7, 0.6));
-    const Rbo = Math.min(L / 2 - 1, Rb + Math.max(4, D * 0.14));
     n.add(boss(Rbo, z0, z0 + A));
     n.add(nipple(THREE, M, 0, Rbo - 0.5, z0 + A * 0.62, [0, 1, 0]));
   } else if (kind === 'round') {
     const Do = h.H || D * 2.3, pcd = h.PCD || Do * 0.8, A = h.A || ins.C * 2, t = h.t || Math.max(4, A * 0.3), holes = h.holes || 3, N = boltHole(h.bolt) || Do * 0.09;
     const s = new THREE.Shape(); s.absarc(0, 0, Do / 2, 0, Math.PI * 2, false);
     for (let i = 0; i < holes; i++) { const a = Math.PI / 2 + (i / holes) * Math.PI * 2; s.holes.push(circlePath(THREE, (pcd / 2) * Math.cos(a), (pcd / 2) * Math.sin(a), N / 2 + 0.5)); }
-    s.holes.push(circlePath(THREE, 0, 0, Rb + 0.5));
+    const Rbo = Rb + Math.max(3, D * 0.1);
+    s.holes.push(circlePath(THREE, 0, 0, Rbo - 0.5 + 0.5));
     const z0 = -A / 2;
     n.add(ext(THREE, s, t - 1.2, M.housing, z0 + 0.6, 0.5));
-    n.add(boss(Rb + Math.max(3, D * 0.1), z0, z0 + A));
+    n.add(boss(Rbo, z0, z0 + A));
   } else if (kind === 'takeup') {
     // take-up housing (as the NIBL YTU photo): a block that slides in a frame. Guide grooves on the
     // left and right faces run in the travel direction (Y); the adjusting-screw boss is on top.
