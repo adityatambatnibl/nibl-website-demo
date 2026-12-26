@@ -6,15 +6,14 @@ const IMG = '/images/details/needle-bushes/';
 const needleBushes = {
   designsLead:
     'Shell type needle roller bearings: light, with large load ratings. The outer ring is drawn accurately from special steel strip and heat treated. Caged bushes suit high speed; full complement bushes suit heavy load at low speed.',
-  designsCols: 4,
+  designsCols: 3,
+  designsImage: '/images/drawings/bush-designs.svg',
   designs: [
-    { name: 'DL', code: 'Full complement · retained', image: IMG + 'type-dl.jpg', text: 'Open. Also DL…P.' },
-    { name: 'DLF', code: 'Full complement · retained', image: IMG + 'type-dlf.jpg', text: 'Closed end. Also DLF…P.' },
-    { name: 'SL', code: 'Full complement · grease retained', image: IMG + 'type-sl.jpg', text: 'Open. Also SL…P.' },
-    { name: 'CN, CNS', code: 'Full complement · grease retained', image: IMG + 'type-cn.jpg', text: 'Closed end.' },
-    { name: 'DB', code: 'Caged', image: IMG + 'type-db.jpg', text: 'Open. Also DB…P.' },
-    { name: 'DBF', code: 'Caged', image: IMG + 'type-dbf.jpg', text: 'Closed end. Also DBF…P.' },
-    { name: 'DB…E', code: 'Caged', image: IMG + 'type-dbe.jpg', text: 'Open with seal. Also DB…PE.' },
+    { name: 'Open, full complement', short: 'DL / JL / SL', type3d: 'FO', code: 'DL · JL · SL', image: IMG + 'type-dl.jpg', text: 'Open both ends, full complement of needles. Retained needles (DL, JL) or grease retained (SL). Also …P.' },
+    { name: 'Closed end, full complement', short: 'DLF / JLF / CN', type3d: 'FC', code: 'DLF · JLF · CN, CNS', image: IMG + 'type-dlf.jpg', text: 'Closed end seals the shaft end and takes a small axial force. Also …P.' },
+    { name: 'Open, caged', short: 'DB', type3d: 'CO', code: 'DB · DB…E', image: IMG + 'type-db.jpg', text: 'Caged needles for higher speed; DB…E with built-in seal. Also DB…P.' },
+    { name: 'Closed end, caged', short: 'DBF', type3d: 'CC', code: 'DBF', image: IMG + 'type-dbf.jpg', text: 'Caged, closed end. Also DBF…P.' },
+    { name: 'Inner rings', short: 'IM', type3d: 'IM', code: 'IM', text: 'Inner rings for needle bushes, when the shaft cannot be used as the raceway.' },
   ],
 
   features: [

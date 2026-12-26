@@ -6,10 +6,11 @@ const IMG = '/images/details/thrust/';
 const thrustPlates = {
   designsLead:
     'Made from hardened bearing steel. The plate in the thrust bearing forms one raceway; the opposing raceway is usually a separate thrust plate of similar design.',
+  designsImage: '/images/drawings/thrust-cp.svg',
   designs: [
-    { name: 'CP thin series', code: 'For AX', image: IMG + 'dwg-cp.png', text: 'Minimal thickness and economical — use whenever support and running accuracy allow.' },
-    { name: 'CP thick series', code: 'For AX / AR', image: IMG + 'dwg-cp.png', text: 'Can be supported on a more restricted or discontinuous shoulder.' },
-    { name: 'CPR heavy series', code: 'For AR heavy', image: IMG + 'dwg-cpr.png', text: 'Heavy plates for roller thrust bearings.' },
+    { name: 'CP thin series', short: 'CP thin', type3d: 'THIN', code: 'For AX', image: IMG + 'dwg-cp.png', text: 'Minimal thickness and economical — use whenever support and running accuracy allow.' },
+    { name: 'CP thick series', short: 'CP thick', type3d: 'THICK', code: 'For AX / AR', image: IMG + 'dwg-cp.png', text: 'Can be supported on a more restricted or discontinuous shoulder.' },
+    { name: 'CPR heavy series', short: 'CPR', type3d: 'CPR', code: 'For AR heavy', image: IMG + 'dwg-cpr.png', text: 'Heavy plates for roller thrust bearings.' },
   ],
 
   features: [

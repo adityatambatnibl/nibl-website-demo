@@ -1,13 +1,12 @@
 // Not in the NIBL dimensional catalogue. Everything below is taken from the NIBL Product Brochure only.
 
 const taperRoller = {
-  comparison: {
-    title: 'Range',
-    lead: 'Item',
-    columns: ['From product brochure'],
-    rows: [['Range', '30306 · 32206 – 32307'], ['Bore (ID)', '30 – 75 mm'], ['Outside diameter (OD)', '62 – 130 mm'], ['Cage', 'Steel']],
-    note: 'Dimensions, load ratings and speeds are not published — contact NIBL for the data sheet.',
-  },
+  // Sizes are in the "Standard sizes" table (from the brochure range; ISO 355 dimensions).
+  designsImage: '/images/drawings/tr-t.svg',
+  designsCols: 1,
+  designs: [
+    { name: 'Single row taper roller bearing', short: 'Taper roller', type3d: 'T', code: '30306 · 32206 – 32215 · 32307', text: 'Inner ring (cone) with rollers and cage, and a separate outer ring (cup). Steel cage.' },
+  ],
 };
 
 export default taperRoller;

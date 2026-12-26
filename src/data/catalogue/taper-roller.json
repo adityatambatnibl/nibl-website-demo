@@ -1,0 +1,184 @@
+{
+  "slug": "taper-roller",
+  "title": "Taper Roller Bearings",
+  "notes": [
+    "Sizes read from the NIBL product brochure range (30306, 32206 – 32307; bore 30–75 mm, OD 62–130 mm): confirm availability with NIBL. Dimensions d, D, T, B, C are the ISO 355 standard boundary dimensions. Load ratings and speeds: contact NIBL."
+  ],
+  "groups": [
+    {
+      "id": "all-series",
+      "label": "All sizes",
+      "description": "30306, 322 series 32206 – 32215, and 32307. Steel cage.",
+      "rangeSummary": "Bore 30–75 mm · OD 62–130 mm · 12 bearings",
+      "boreKey": "d",
+      "odKey": "D",
+      "quoteKey": "desig",
+      "layout": "catalogue",
+      "columns": [
+        {
+          "key": "desig",
+          "label": "Designation",
+          "default": true,
+          "role": "designation"
+        },
+        {
+          "key": "d",
+          "label": "d",
+          "unit": "mm",
+          "default": true
+        },
+        {
+          "key": "D",
+          "label": "D",
+          "unit": "mm",
+          "default": true
+        },
+        {
+          "key": "T",
+          "label": "T",
+          "unit": "mm",
+          "default": true
+        },
+        {
+          "key": "B",
+          "label": "B",
+          "unit": "mm",
+          "default": true
+        },
+        {
+          "key": "C",
+          "label": "C",
+          "unit": "mm",
+          "default": true
+        },
+        {
+          "key": "cage",
+          "label": "Cage",
+          "default": true
+        }
+      ],
+      "rows": [
+        {
+          "desig": "30306",
+          "d": "30",
+          "D": "72",
+          "T": "20.75",
+          "B": "19",
+          "C": "16",
+          "cage": "Steel",
+          "q": "30306"
+        },
+        {
+          "desig": "32206",
+          "d": "30",
+          "D": "62",
+          "T": "21.25",
+          "B": "20",
+          "C": "17",
+          "cage": "Steel",
+          "q": "32206"
+        },
+        {
+          "desig": "32207",
+          "d": "35",
+          "D": "72",
+          "T": "24.25",
+          "B": "23",
+          "C": "19",
+          "cage": "Steel",
+          "q": "32207"
+        },
+        {
+          "desig": "32208",
+          "d": "40",
+          "D": "80",
+          "T": "24.75",
+          "B": "23",
+          "C": "19",
+          "cage": "Steel",
+          "q": "32208"
+        },
+        {
+          "desig": "32209",
+          "d": "45",
+          "D": "85",
+          "T": "24.75",
+          "B": "23",
+          "C": "19",
+          "cage": "Steel",
+          "q": "32209"
+        },
+        {
+          "desig": "32210",
+          "d": "50",
+          "D": "90",
+          "T": "24.75",
+          "B": "23",
+          "C": "19",
+          "cage": "Steel",
+          "q": "32210"
+        },
+        {
+          "desig": "32211",
+          "d": "55",
+          "D": "100",
+          "T": "26.75",
+          "B": "25",
+          "C": "21",
+          "cage": "Steel",
+          "q": "32211"
+        },
+        {
+          "desig": "32212",
+          "d": "60",
+          "D": "110",
+          "T": "29.75",
+          "B": "28",
+          "C": "24",
+          "cage": "Steel",
+          "q": "32212"
+        },
+        {
+          "desig": "32213",
+          "d": "65",
+          "D": "120",
+          "T": "32.75",
+          "B": "31",
+          "C": "27",
+          "cage": "Steel",
+          "q": "32213"
+        },
+        {
+          "desig": "32214",
+          "d": "70",
+          "D": "125",
+          "T": "33.25",
+          "B": "31",
+          "C": "27",
+          "cage": "Steel",
+          "q": "32214"
+        },
+        {
+          "desig": "32215",
+          "d": "75",
+          "D": "130",
+          "T": "33.25",
+          "B": "31",
+          "C": "27",
+          "cage": "Steel",
+          "q": "32215"
+        },
+        {
+          "desig": "32307",
+          "d": "35",
+          "D": "80",
+          "T": "32.75",
+          "B": "31",
+          "C": "25",
+          "cage": "Steel",
+          "q": "32307"
+        }
+      ]
+    }
+  ]
+}

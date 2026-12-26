@@ -8,9 +8,9 @@ const sphericalRoller = {
   designsLead:
     'Self-aligning double row bearing — a combination of radial and axial bearing. It carries very high radial loads and axial loads in both directions, and works even when shaft and housing are, or become, misaligned under load.',
   designs: [
-    { name: 'Cylindrical bore, steel cage', code: '213..EAB33 · 222..EAB33 · 223..EAB33', image: IMG + 'design-eab33.jpg', text: 'High capacity design with steel cage.' },
-    { name: 'Cylindrical bore, brass cage', code: '213..EM · 222..EM · 223..EM', image: IMG + 'design-em.jpg', text: 'High capacity design with machined brass cage.' },
-    { name: 'Tapered bore', code: '213..EAKB33 · 222..EAKB33 · 223..EAKB33', image: IMG + 'design-eakb33.jpg', text: 'Bore taper 1:12, suffix K.' },
+    { name: 'Cylindrical bore, steel cage', code: '213..EAB33 · 222..EAB33 · 223..EAB33', image: IMG + 'design-eab33.jpg', type3d: 'EA', short: 'EAB33', text: 'High capacity design with steel cage.' },
+    { name: 'Cylindrical bore, brass cage', code: '213..EM · 222..EM · 223..EM', image: IMG + 'design-em.jpg', type3d: 'EM', short: 'EM', text: 'High capacity design with machined brass cage.' },
+    { name: 'Tapered bore', code: '213..EAKB33 · 222..EAKB33 · 223..EAKB33', image: IMG + 'design-eakb33.jpg', type3d: 'K', short: 'Tapered bore', text: 'Bore taper 1:12, suffix K.' },
   ],
 
   features: [

@@ -7,10 +7,11 @@ const camFollowerStud = {
   designsLead:
     'Solid stud of high tensile strength; the raceway area and abutment surfaces are hardened. Needles are cage guided or full complement, in a thick-walled outer ring, usually crowned.',
   designsCols: 4,
+  designsImage: '/images/drawings/cf-stud-designs.svg',
   designs: [
-    { name: 'KR', code: 'With cage', image: IMG + 't-kr.jpg', text: 'Stud type track roller with cage.' },
-    { name: 'KR-EE', code: 'With cage, sealed', image: IMG + 't-kr-ee.jpg', text: 'Lip seals — low maintenance. -30 °C to +100 °C.' },
-    { name: 'KRV / KRV-EE', code: 'Full complement', image: IMG + 't-krv.jpg', text: 'Higher loads than KR; slightly lower speed and more frequent relubrication.' },
+    { name: 'KR', short: 'KR', type3d: 'KR', code: 'With cage', image: IMG + 't-kr.jpg', text: 'Stud type track roller with cage.' },
+    { name: 'KR-EE', short: 'KR-EE', type3d: 'KREE', code: 'With cage, sealed', image: IMG + 't-kr-ee.jpg', text: 'Lip seals — low maintenance. -30 °C to +100 °C.' },
+    { name: 'KRV / KRV-EE', short: 'KRV-EE', type3d: 'KRV', code: 'Full complement', image: IMG + 't-krv.jpg', text: 'Higher loads than KR; slightly lower speed and more frequent relubrication.' },
     { name: 'KRE / KRV E', code: 'Eccentric collar', image: IMG + 't-kre.jpg', text: 'With eccentric collar. Also KRV-E-EE and KR-EE-A (anti-corrosion coating).' },
   ],
 

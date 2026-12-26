@@ -17,6 +17,7 @@ import thrustPlates from './thrust-plates';
 import bottomRoller from './bottom-roller';
 import taperRoller from './taper-roller';
 import combinedBearings from './combined';
+import needleSets from './needle-sets';
 export const detailsBySlug = {
   'deep-groove-ball': deepGrooveBall,
   'angular-contact-ball': angularContactBall,
@@ -35,4 +36,5 @@ export const detailsBySlug = {
   'bottom-roller': bottomRoller,
   'taper-roller': taperRoller,
   'combined': combinedBearings,
+  'needle-sets': needleSets,
 };

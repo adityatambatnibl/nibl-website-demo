@@ -9,14 +9,14 @@ const cylindricalRoller = {
     'Solid inner and outer rings with cylindrical rollers guided by a cage. The bearings are separable, so they are easier to fit and dismantle and both rings can be given a tight fit.',
   designsCols: 4,
   designs: [
-    { name: 'NU type', code: 'Non-locating', image: IMG + 'type-nu.jpg', text: 'Two ribs on the outer ring, inner ring without ribs. Radial load only.' },
-    { name: 'N type', code: 'Non-locating', image: IMG + 'type-n.jpg', text: 'Two ribs on the inner ring, outer ring without ribs. Radial load only.' },
-    { name: 'NJ type', code: 'Semi-locating', image: IMG + 'type-nj.jpg', text: 'Two ribs on the outer ring, one on the inner ring. Axial load in one direction.' },
-    { name: 'NF type', code: 'Semi-locating', image: IMG + 'type-nf.jpg', text: 'Semi-locating design — guides the shaft axially in one direction.' },
-    { name: 'NUP type', code: 'Locating', image: IMG + 'type-nup.jpg', text: 'Axial load in both directions.' },
-    { name: 'NH type (NJ + HJ)', code: 'Locating', image: IMG + 'type-nh.jpg', text: 'NJ bearing with HJ ring — axial load in both directions.' },
-    { name: 'N..WOR type', code: 'Full complement', image: IMG + 'type-nwor.jpg', text: 'Without outer ring — rollers run directly in the bore, e.g. planet gears.' },
-    { name: 'NC..VE type', code: 'Full complement', image: IMG + 'type-nc.jpg', text: 'Locates the shaft in one direction; allows axial displacement in the other.' },
+    { name: 'NU type', code: 'Non-locating', image: IMG + 'type-nu.jpg', type3d: 'NU', text: 'Two ribs on the outer ring, inner ring without ribs. Radial load only.' },
+    { name: 'N type', code: 'Non-locating', image: IMG + 'type-n.jpg', type3d: 'N', text: 'Two ribs on the inner ring, outer ring without ribs. Radial load only.' },
+    { name: 'NJ type', code: 'Semi-locating', image: IMG + 'type-nj.jpg', type3d: 'NJ', text: 'Two ribs on the outer ring, one on the inner ring. Axial load in one direction.' },
+    { name: 'NF type', code: 'Semi-locating', image: IMG + 'type-nf.jpg', type3d: 'NF', text: 'Semi-locating design — guides the shaft axially in one direction.' },
+    { name: 'NUP type', code: 'Locating', image: IMG + 'type-nup.jpg', type3d: 'NUP', text: 'Axial load in both directions.' },
+    { name: 'NH type (NJ + HJ)', code: 'Locating', image: IMG + 'type-nh.jpg', type3d: 'NH', text: 'NJ bearing with HJ ring — axial load in both directions.' },
+    { name: 'N..WOR type', code: 'Full complement', image: IMG + 'type-nwor.jpg', type3d: 'WOR', text: 'Without outer ring — rollers run directly in the bore, e.g. planet gears.' },
+    { name: 'NC..VE type', code: 'Full complement', image: IMG + 'type-nc.jpg', type3d: 'NCVE', text: 'Locates the shaft in one direction; allows axial displacement in the other.' },
   ],
 
   features: [

@@ -4,6 +4,9 @@ import { useMemo, useState, useEffect } from 'react';
 import Link from 'next/link';
 import DgbbModalViews from './DgbbModalViews';
 import Model3DTabs, { modelSize } from './Model3DTabs';
+import CrbModalViews from './CrbModalViews';
+import { rowTypes } from './typeViews';
+import SpecSheet, { hasSpec } from './SpecSheet';
 import BearingSchematic from './BearingSchematic';
 
 function parseNum(v) {
@@ -537,7 +540,7 @@ export default function BearingTable({
 
             <div className="bt-dim-modal-body">
               {/* Photo & Schematic Row */}
-              <div className={`bt-dim-visual-split${bearingPhoto ? '' : ' no-photo'}`}>
+              <div className={`bt-dim-visual-split${bearingPhoto ? '' : ' no-photo'}${hasSpec(slug) ? ' spec-mode' : ''}`}>
                 {bearingPhoto && (
                   <div className="bt-dim-photo-box">
                     <span className="bt-dim-box-label">Product Photo</span>
@@ -550,8 +553,14 @@ export default function BearingTable({
                   </div>
                 )}
 
-                {slug === 'deep-groove-ball' ? (
+                {slug === 'housed-units' ? (
+                  <SpecSheet key={selectedRow.index} slug={slug} row={selectedRow.row} group={activeGroup} groups={groups} desig={selectedRow.desig} />
+                ) : hasSpec(slug) && rowTypes(slug, selectedRow.row).length > 0 ? (
+                  <SpecSheet key={selectedRow.index} slug={slug} row={selectedRow.row} types={(() => { const ts = rowTypes(slug, selectedRow.row); const i = ts.findIndex((x) => x.desig === selectedRow.desig); return i > 0 ? [ts[i], ...ts.filter((_, j) => j !== i)] : ts; })()} />
+                ) : slug === 'deep-groove-ball' ? (
                   <DgbbModalViews row={selectedRow.row} unit={unitSystem === 'imperial' ? 'inch' : 'mm'} />
+                ) : rowTypes(slug, selectedRow.row).length > 0 ? (
+                  <CrbModalViews key={selectedRow.index} slug={slug} row={selectedRow.row} types={rowTypes(slug, selectedRow.row)} />
                 ) : (
                   <Model3DTabs
                     slug={slug}
@@ -583,7 +592,8 @@ export default function BearingTable({
                 )}
               </div>
 
-              {/* Complete Parameter Readout Grid */}
+              {/* Complete Parameter Readout Grid (not shown when the spec sheet already lists the values) */}
+              {!(slug === 'housed-units' || (hasSpec(slug) && rowTypes(slug, selectedRow.row).length > 0)) && (
               <div className="bt-dim-specs-grid">
                 {activeGroup.columns.map((col) => {
                   const val = selectedRow.row[col.key];
@@ -601,6 +611,7 @@ export default function BearingTable({
                   );
                 })}
               </div>
+              )}
             </div>
 
             <div className="bt-dim-modal-foot">

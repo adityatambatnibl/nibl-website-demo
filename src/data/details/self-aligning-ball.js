@@ -5,11 +5,11 @@ const IMG = '/images/details/self-aligning-ball/';
 
 const selfAligningBall = {
   designs: [
-    { name: 'Cylindrical bore', code: '10, 12, 13, 22, 23', image: IMG + 'design-cylindrical.jpg', text: 'Open double row bearing with cylindrical bore.' },
-    { name: 'Tapered bore', code: '12..K · 13..K · 22..K · 23..K', image: IMG + 'design-tapered.jpg', text: 'Bore taper 1:12, suffix K.' },
-    { name: 'With seals', code: '22..-2RS · 22..-K-2RS · 23..-2RS', image: IMG + 'design-sealed.jpg', text: 'Contact seals on both sides, greased and maintenance free.' },
+    { name: 'Cylindrical bore', short: 'TN', type3d: 'TN', code: '10, 12, 13, 22, 23', image: IMG + 'design-cylindrical.jpg', text: 'Open double row bearing with cylindrical bore.' },
+    { name: 'Tapered bore', short: 'K', type3d: 'K', code: '12..K · 13..K · 22..K · 23..K', image: IMG + 'design-tapered.jpg', text: 'Bore taper 1:12, suffix K.' },
+    { name: 'With seals', short: '2RS', type3d: '2RS', code: '22..-2RS · 22..-K-2RS · 23..-2RS', image: IMG + 'design-sealed.jpg', text: 'Contact seals on both sides, greased and maintenance free.' },
   ],
-  designsImage: IMG + 'designs.png',
+  designsImage: '/images/drawings/sabb-designs.svg',
 
   features: [
     { title: 'Design', text: 'Double row, self-retaining units: outer ring with concave raceway, inner ring with cylindrical or tapered bore, ball and cage assemblies. Available open and sealed.' },

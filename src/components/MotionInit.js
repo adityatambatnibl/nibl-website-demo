@@ -31,7 +31,7 @@ export default function MotionInit() {
       [...el.children].forEach((c, i) => { c.style.setProperty('--rv-d', `${Math.min(i, 8) * 70}ms`); targets.add(c); });
     });
 
-    const list = [...targets].filter((el) => !el.closest(SKIP) && !el.matches(SKIP) && !el.classList.contains('rv'));
+    const list = [...targets].filter((el) => !el.closest(SKIP) && !el.matches(SKIP) && !el.classList.contains('rv-in'));
     // a parent that is itself revealed shouldn't hide its revealed children twice
     const final = list.filter((el) => !list.some((o) => o !== el && o.contains(el) && !o.parentElement?.matches('.wrap')) || el.style.getPropertyValue('--rv-d'));
 
@@ -47,7 +47,13 @@ export default function MotionInit() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    return () => { io.disconnect(); window.removeEventListener('scroll', onScroll); };
+    // safety net: never leave content hidden (e.g. effect re-run in edit mode)
+    const failsafe = setTimeout(() => document.querySelectorAll('.rv:not(.rv-in)').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('rv-in');
+    }), 1500);
+
+    return () => { io.disconnect(); clearTimeout(failsafe); window.removeEventListener('scroll', onScroll); };
   }, [path]);
 
   return null;

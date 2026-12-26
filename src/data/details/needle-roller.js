@@ -6,10 +6,12 @@ const IMG = '/images/details/needle-roller/';
 const needleRoller = {
   designsLead:
     'Outer ring of through-hardened bearing steel; the cage guides the needles and retains them in the outer ring. Without inner ring the shaft journal is the raceway — it needs 58–64 HRC and the correct surface finish.',
-  designsImage: IMG + 'types.jpg',
+  designsImage: '/images/drawings/needle-designs.svg',
+  designsCols: 3,
   designs: [
-    { name: 'Without inner ring', code: 'NB · RNA 49', image: IMG + 'dwg-nb.png', text: 'Economical, with close control of radial clearance in operation. Needle complement bore tolerance F6.' },
-    { name: 'With inner ring', code: 'NBI · NA 49', image: IMG + 'dwg-nbi.png', text: 'For when the shaft cannot be finished as a raceway. Tolerances ISO 492 normal class, clearance ISO 5753 (mostly C0), chamfers ISO 582.' },
+    { name: 'Without inner ring', short: 'NB / RNA 49', type3d: 'NB', code: 'NB · RNA 49', text: 'Economical, with close control of radial clearance in operation. Needle complement bore tolerance F6.' },
+    { name: 'With inner ring', short: 'NBI / NA 49', type3d: 'NBI', code: 'NBI · NA 49', text: 'For when the shaft cannot be finished as a raceway. Tolerances ISO 492 normal class, clearance ISO 5753 (mostly C0), chamfers ISO 582.' },
+    { name: 'Inner rings', short: 'IM', type3d: 'IM', code: 'IM', text: 'Separate inner rings for needle bearings without inner ring, when the shaft cannot be used as the raceway.' },
   ],
 
   features: [

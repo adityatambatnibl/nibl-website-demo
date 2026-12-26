@@ -127,7 +127,7 @@ export default async function ProductPage({ params }) {
             </div>
           </div>
 
-          <ProductDetails d={details} />
+          <ProductDetails d={details} slug={p.slug} catalogue={catalogue} />
 
           {/* Clean, clear dimensional table section */}
           {catalogue && (

@@ -6,11 +6,11 @@ const deepGrooveBall = {
     'Single row deep groove ball bearings in the 60, 62, 63 and 64 series — open, with metal shields (Z / ZZ) or with synthetic rubber seals (RS / 2RS).',
 
   designs: [
-    { name: 'Open', code: '60, 62, 63, 64', text: 'Single row deep groove ball bearing.' },
-    { name: 'With shields', code: '…-Z  ·  …-ZZ', text: 'One metal shield (Z) or two metal shields (ZZ).' },
-    { name: 'With seals', code: '…-RS  ·  …-2RS', text: 'One synthetic rubber seal (RS) or two seals (2RS).' },
+    { name: 'Open', short: 'Open', type3d: 'open', code: '60, 62, 63, 64', text: 'Single row deep groove ball bearing.' },
+    { name: 'With shields', short: 'ZZ', type3d: 'zz', code: '…-Z  ·  …-ZZ', text: 'One metal shield (Z) or two metal shields (ZZ).' },
+    { name: 'With seals', short: '2RS', type3d: '2rs', code: '…-RS  ·  …-2RS', text: 'One synthetic rubber seal (RS) or two seals (2RS).' },
   ],
-  designsImage: '/images/schematics/deep-groove-ball.png',
+  designsImage: '/images/drawings/deep-groove-ball-designs.svg',
 
   comparison: {
     title: 'Shield or seal?',

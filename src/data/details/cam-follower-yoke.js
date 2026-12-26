@@ -7,13 +7,14 @@ const camFollowerYoke = {
   designsLead:
     'Designed to run directly on cams, ramps and slide ways. A thick walled outer ring with profiled outside surface, with needle roller and cage assembly or a full complement of needle / cylindrical rollers; with or without inner ring, sealed or open.',
   designsCols: 4,
+  designsImage: '/images/drawings/cf-yoke-designs.svg',
   designs: [
     { name: 'RSTO', code: 'Without inner ring', image: IMG + 't-rsto.jpg', text: 'No axial guidance, no seals. Not self-retaining.' },
     { name: 'STO', code: 'With inner ring', image: IMG + 't-sto.jpg', text: 'No axial guidance. Not self-retaining.' },
     { name: 'RNA 22-2RSR', code: 'Without inner ring', image: IMG + 't-rna22.jpg', text: 'Sealed both sides.' },
     { name: 'NA 22-2RSR', code: 'With inner ring', image: IMG + 't-na22.jpg', text: 'Sealed both sides.' },
-    { name: 'NATR / NATR-EE', code: 'Caged, axial guidance', image: IMG + 't-natr.jpg', text: 'Thrust washers give axial guidance. EE: plastic seals both sides.' },
-    { name: 'NATV / NATV-EE', code: 'Full complement', image: IMG + 't-natv.jpg', text: 'More rollers, higher load capacity. EE: sealed both sides.' },
+    { name: 'NATR / NATR-EE', short: 'NATR', type3d: 'NATR', code: 'Caged, axial guidance', image: IMG + 't-natr.jpg', text: 'Thrust washers give axial guidance. EE: plastic seals both sides.' },
+    { name: 'NATV / NATV-EE', short: 'NATV', type3d: 'NATV', code: 'Full complement', image: IMG + 't-natv.jpg', text: 'More rollers, higher load capacity. EE: sealed both sides.' },
     { name: 'NATV-EE-A', code: 'Full complement', image: IMG + 't-natv-ee-a.jpg', text: 'With anti-corrosion coating.' },
     { name: 'NUTR', code: 'Full complement cylindrical', image: IMG + 't-nutr.jpg', text: 'Cylindrical rollers without cage; outer ring guided by the rollers.' },
   ],

@@ -1,0 +1,28 @@
+{
+  "slug": "magneto",
+  "title": "Magneto Bearings",
+  "notes": ["Bore and outside diameter from the NIBL product brochure. Width B is the DIN 615 standard dimension for these designations. Load ratings and speeds: contact NIBL."],
+  "groups": [
+    {
+      "id": "all-series",
+      "label": "All sizes",
+      "description": "E15 and L17, brass cage.",
+      "rangeSummary": "Bore 15–17 mm · OD 35–40 mm · 2 bearings",
+      "boreKey": "d",
+      "odKey": "D",
+      "quoteKey": "desig",
+      "layout": "catalogue",
+      "columns": [
+        { "key": "desig", "label": "Designation", "default": true, "role": "designation" },
+        { "key": "d", "label": "d", "unit": "mm", "default": true },
+        { "key": "D", "label": "D", "unit": "mm", "default": true },
+        { "key": "B", "label": "B (DIN 615)", "unit": "mm", "default": true },
+        { "key": "cage", "label": "Cage", "default": true }
+      ],
+      "rows": [
+        { "desig": "E15", "d": "15", "D": "35", "B": "8", "cage": "Brass", "q": "E15" },
+        { "desig": "L17", "d": "17", "D": "40", "B": "10", "cage": "Brass", "q": "L17" }
+      ]
+    }
+  ]
+}

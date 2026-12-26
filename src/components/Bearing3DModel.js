@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { buildBearing, makeMaterials, VIEW } from './bearingModels3d';
+import { buildBearing, buildCutaway, makeMaterials, VIEW } from './bearingModels3d';
 
 // Interactive steel 3D model for any NIBL bearing family.
 // Drag to rotate, scroll / pinch to zoom. Rebuilt when the type, size or design changes.
-export default function Bearing3DModel({ type = 'deep-groove-ball', d, D, B, variant = 'open', autoRotate = true }) {
+export default function Bearing3DModel({ type = 'deep-groove-ball', d, D, B, variant = 'open', autoRotate = true, cutaway = false, opts = null }) {
+  const optsKey = opts ? JSON.stringify(opts) : '';
   const mountRef = useRef(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -47,14 +48,14 @@ export default function Bearing3DModel({ type = 'deep-groove-ball', d, D, B, var
       if (Number.isFinite(+d) && +d > 0) size.d = +d;
       if (Number.isFinite(+D) && +D > 0) size.D = +D;
       if (Number.isFinite(+B) && +B > 0) size.B = +B;
-      const bearing = buildBearing(THREE, M, type, size, { variant });
+      const bearing = cutaway ? buildCutaway(THREE, M, type, { variant, ...(opts || {}) }, size) : buildBearing(THREE, M, type, size, { variant, ...(opts || {}) });
       if (!bearing) { setFailed(true); return; }
 
       // stand the bearing up, slightly turned like a product photo
       bearing.rotation.x = Math.PI / 2;
       const holder = new THREE.Group();
       holder.add(bearing);
-      const [vy, vx] = VIEW[type] || [-0.55, 0.12];
+      const [vy, vx] = cutaway ? [-0.8, 0.28] : VIEW[type] || [-0.55, 0.12];
       holder.rotation.y = vy;
       holder.rotation.x = vx;
       scene.add(holder);
@@ -76,7 +77,7 @@ export default function Bearing3DModel({ type = 'deep-groove-ball', d, D, B, var
       controls.enablePan = false;
       controls.minDistance = dist * 0.5;
       controls.maxDistance = dist * 2;
-      controls.autoRotate = autoRotate;
+      controls.autoRotate = autoRotate && !cutaway;
       controls.autoRotateSpeed = 1.4;
       controls.addEventListener('start', () => { controls.autoRotate = false; });
 
@@ -117,7 +118,7 @@ export default function Bearing3DModel({ type = 'deep-groove-ball', d, D, B, var
       disposed = true;
       cleanup();
     };
-  }, [type, d, D, B, variant, autoRotate]);
+  }, [type, d, D, B, variant, autoRotate, cutaway, optsKey]);
 
   return (
     <div className="dg3d">

@@ -7,10 +7,10 @@ const fullComplementNeedle = {
   designsLead:
     'Through-hardened outer ring with a full complement of needles: high static and dynamic load capacity, and able to withstand overload, shock and vibration. The needles are retained in the outer ring for easy assembly.',
   designs: [
-    { name: 'With inner ring', code: 'NA 1000 · 2000 · 22000 · 3000', image: IMG + 'type-na.jpg', text: 'Standard complete bearing with convex inner ring raceway (R6).' },
-    { name: 'Without inner ring', code: 'RNA 1000 · 2000 · 22000 · 3000', image: IMG + 'type-rna.jpg', text: 'The shaft journal is the raceway — 58–64 HRC for full load capacity.' },
+    { name: 'With inner ring', short: 'NA', type3d: 'NA', code: 'NA 1000 · 2000 · 22000 · 3000', image: IMG + 'type-na.jpg', text: 'Standard complete bearing with convex inner ring raceway (R6).' },
+    { name: 'Without inner ring', short: 'RNA', type3d: 'RNA', code: 'RNA 1000 · 2000 · 22000 · 3000', image: IMG + 'type-rna.jpg', text: 'The shaft journal is the raceway — 58–64 HRC for full load capacity.' },
   ],
-  designsImage: IMG + 'dwg-na.png',
+  designsImage: '/images/drawings/fcn-designs.svg',
 
   features: [
     { title: 'Oscillating motion', text: 'Particularly suited to oscillating motion; also high speed where alignment is good.' },

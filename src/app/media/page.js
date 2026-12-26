@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { publicFileExists } from '@/lib/fileExists';
 
 // Wording from nrbindustrialbearings.com/media.html
 export const metadata = { title: 'Media', description: 'NRB Industrial Bearings Limited Makes a Strong Impact at IMTEX 2025' };
@@ -66,7 +67,7 @@ export default function MediaPage() {
         ))}
       </div>
       <div className="celebration-grid" style={{ marginTop: 48 }}>
-        {celebrations.map(([title, file]) => (
+        {celebrations.filter(([, file]) => publicFileExists(`/images/reference/${file}`)).map(([title, file]) => (
           <div className="celebration-card" key={title}><img src={`/images/reference/${file}`} alt={title} /><h3>{title}</h3></div>
         ))}
       </div>

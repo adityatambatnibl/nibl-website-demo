@@ -1,3 +1,5 @@
+import DesignCards from './DesignCards';
+import HousedSeries from './HousedSeries';
 // Catalogue-based product information blocks. Renders only the parts a product has:
 // designs, features, cages, arrangements, shield/seal comparison, suffixes and reference tables.
 
@@ -29,7 +31,7 @@ function RefTable({ t }) {
   );
 }
 
-export default function ProductDetails({ d }) {
+export default function ProductDetails({ d, slug, catalogue }) {
   if (!d) return null;
 
   // Older format (deep groove): single clearance table
@@ -51,16 +53,7 @@ export default function ProductDetails({ d }) {
           {d.designsImage && (
             <div className="pd-drawing"><img src={d.designsImage} alt="Bearing designs" loading="lazy" /></div>
           )}
-          <div className="pd-designs" style={{ '--cols': d.designsCols || Math.min(d.designs.length, 3) }}>
-            {d.designs.map((x) => (
-              <div className="pd-design" key={x.name}>
-                {x.image && <img className="pd-design-img" src={x.image} alt={x.name} loading="lazy" />}
-                <h3>{x.name}</h3>
-                <div className="pd-code mono">{x.code}</div>
-                <p>{x.text}</p>
-              </div>
-            ))}
-          </div>
+          <DesignCards designs={d.designs} cols={d.designsCols || Math.min(d.designs.length, 3)} slug={slug} catalogue={['magneto', 'taper-roller', 'needle-roller', 'full-complement-needle', 'needle-bushes', 'needle-roller-thrust', 'thrust-plates', 'bottom-roller', 'cam-follower-stud', 'cam-follower-yoke', 'deep-groove-ball', 'cylindrical-roller', 'spherical-roller', 'angular-contact-ball', 'self-aligning-ball'].includes(slug) ? catalogue : null} />
         </div>
       )}
 
@@ -78,6 +71,9 @@ export default function ProductDetails({ d }) {
       {d.series && (
         <div className="pd-block">
           <h2 className="pd-h">{d.seriesTitle || 'Series'}</h2>
+          {slug === 'housed-units' && catalogue ? (
+            <HousedSeries series={d.series} catalogue={catalogue} />
+          ) : (
           <div className="pd-series">
             {d.series.map((x) => (
               <div className="pd-series-card" key={x.code}>
@@ -88,6 +84,7 @@ export default function ProductDetails({ d }) {
               </div>
             ))}
           </div>
+          )}
         </div>
       )}
 

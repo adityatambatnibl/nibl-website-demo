@@ -8,12 +8,12 @@ const needleRollerThrust = {
     'The rolling elements are guided in radial pockets of a one-piece steel cage, retained to the plate by a steel ring. Easy to handle and install, with high axial load capacity in minimal space.',
   designsCols: 4,
   designs: [
-    { name: 'AX', code: 'Needle thrust', image: IMG + 't-ax.jpg', text: 'With incorporated plate. Thin and thick series.' },
-    { name: 'AXZ', code: 'Needle thrust + plate', image: IMG + 't-axz.jpg', text: 'Two thrust plates retained by a steel ring — keeps dirt out and lubricant in.' },
-    { name: 'AR', code: 'Roller thrust', image: IMG + 't-ar.jpg', text: 'With incorporated plate. Light and heavy series.' },
-    { name: 'ARZ', code: 'Roller thrust + plate', image: IMG + 't-arz.jpg', text: 'Light and heavy series, with thrust plate.' },
+    { name: 'AX', short: 'AX', type3d: 'AX', code: 'Needle thrust', image: IMG + 't-ax.jpg', text: 'With incorporated plate. Thin and thick series.' },
+    { name: 'AXZ', short: 'AXZ', type3d: 'AXZ', code: 'Needle thrust + plate', image: IMG + 't-axz.jpg', text: 'Two thrust plates retained by a steel ring — keeps dirt out and lubricant in.' },
+    { name: 'AR', short: 'AR', type3d: 'AR', code: 'Roller thrust', image: IMG + 't-ar.jpg', text: 'With incorporated plate. Light and heavy series.' },
+    { name: 'ARZ', short: 'ARZ', type3d: 'ARZ', code: 'Roller thrust + plate', image: IMG + 't-arz.jpg', text: 'Light and heavy series, with thrust plate.' },
   ],
-  designsImage: IMG + 'types-dwg.png',
+  designsImage: '/images/drawings/thrust-designs.svg',
 
   features: [
     { title: 'Low friction', text: 'The specially curved cage guides the rolling elements by their ends along their centre-lines. Friction 0.003–0.004 (needle) and 0.004–0.005 (roller) with correct installation and oil lubrication.' },

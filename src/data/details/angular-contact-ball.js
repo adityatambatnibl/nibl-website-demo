@@ -5,10 +5,12 @@ const IMG = '/images/details/angular-contact-ball/';
 
 const angularContactBall = {
   designs: [
-    { name: 'Open', code: '72..BE · 72..BETN · 73..B', text: 'Single row angular contact ball bearing, 40° contact angle.' },
-    { name: 'With seals', code: '..BETN-2RS', text: 'Contact lip seals on both sides, greased for life.' },
+    { name: '72..BE / 73..B', code: 'Window cage', type3d: 'BE', short: 'BE', text: 'Single row angular contact ball bearing, 40° contact angle.' },
+    { name: '72..BETN', code: 'Polyamide cage (TN)', type3d: 'TN', short: 'BETN', text: 'Single row angular contact ball bearing, 40° contact angle, glass-fibre reinforced polyamide cage.' },
+    { name: '72..BETN-2RS', code: 'With seals', type3d: 'TNRS', short: 'BETN-2RS', text: 'Contact lip seals on both sides, greased for life.' },
   ],
-  designsImage: IMG + 'designs.png',
+  designsCols: 3,
+  designsImage: '/images/drawings/acbb-designs.svg',
 
   features: [
     {
